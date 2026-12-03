@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>J&amp;P Tailandia y Camboya</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#173a2b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="J&amp;P 2027">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="img/logo.jpg">
+<link rel="apple-touch-icon" href="img/logo.jpg">
+<style>html,body{margin:0}</style>
+</head>
+<body>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&family=Sarabun:wght@400;500;600;700&family=Italianno&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel companion for a celebration trip, opened on a phone
+   IDEA a temple guidebook: jungle-green cover, laterite brick and Angkor sandstone pages, gold leaf details
+   PICTURE photo cards of each destination, then each place drawn from Wikimedia photos
+   COLOUR jungle #173a2b nav, stone ground, laterite #a3442a accent, sandstone #d8c39b, gold #c8993a, moss #5e6b33
+   TYPE Prompt (Thai geometric) display + Sarabun text + Italianno for the "Celebrando los 40" mark
+   LAYOUT phone: sticky nav with hamburger, cards stacked; laptop: same content up to 1080px, cards in 3 columns */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3eee4,#0f1913);--card:light-dark(#fffdf8,#18261d);--ink:light-dark(#1d2a21,#ece6d8);--mut:light-dark(#5d6a5f,#a7b2a6);
+--jungle:#173a2b;--jungle2:#0f2a1e;--lat:light-dark(#a3442a,#e0866a);--sand:light-dark(#d8c39b,#5a4d36);--gold:#c8993a;--moss:light-dark(#5e6b33,#a9b873);
+--line:light-dark(#e3dac9,#2a3a2f);--chip:light-dark(#efe6d3,#223328)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Sarabun,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Prompt,system-ui,sans-serif;font-weight:500;letter-spacing:-.01em;line-height:1.15;margin:0}
+a{color:var(--lat)}
+button{font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* nav */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--jungle2);z-index:30}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--jungle);color:#f3ead6;overflow:hidden;border-bottom:3px solid var(--gold)}
+.nav .wrap{display:flex;align-items:center;gap:12px;height:66px;position:relative}
+.nav .leaf{position:absolute;right:-30px;top:-40px;width:220px;height:150px;opacity:.16;pointer-events:none}
+.ham{background:none;border:0;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;border-radius:10px;flex:none;color:#f3ead6}
+.ham:hover{background:#ffffff14}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-width:0}
+.brand img{width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);object-fit:cover;flex:none;background:#ddd}
+.brand b{font:600 18px Prompt;display:block;line-height:1.1}
+.brand span{font-size:13px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.forty{font:400 25px/1 Italianno,cursive;font-style:normal;color:var(--gold);white-space:nowrap;margin-left:4px;letter-spacing:0}
+.sync{margin-left:auto;background:none;border:1px solid #f3ead655;color:#f3ead6;border-radius:99px;width:38px;height:38px;display:grid;place-items:center;cursor:pointer;flex:none;position:relative}
+@media(max-width:360px){.forty{font-size:21px}.brand span{font-size:12px}}
+/* drawer */
+.scrim{position:fixed;inset:0;background:#0008;z-index:40}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:min(330px,86vw);background:var(--card);z-index:41;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 18px) 14px calc(env(safe-area-inset-bottom,0px) + 18px) max(14px,env(safe-area-inset-left,0px));box-shadow:4px 0 24px #0004;transform:translateX(-105%);transition:transform .22s ease}
+.drawer.open{transform:none}
+.drawer h4{font-size:13px;color:var(--mut);font-weight:500;margin:18px 10px 6px}
+.drawer a{display:flex;align-items:center;gap:12px;padding:11px 10px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600}
+.drawer a:hover,.drawer a.on{background:var(--chip)}
+.drawer a svg{color:var(--lat);flex:none}
+.dhead{display:flex;align-items:center;gap:10px;padding:0 10px 10px;border-bottom:1px solid var(--line)}
+.dhead img{width:52px;height:52px;border-radius:50%;border:2px solid var(--gold)}
+.dhead i{font:28px Italianno;color:var(--lat);font-style:normal;display:block;line-height:1}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}}
+/* common */
+main{padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+.ptitle{padding:22px 0 8px}
+.ptitle h1{font-size:clamp(28px,6vw,40px)}
+.ptitle p{margin:4px 0 0;color:var(--mut)}
+.sec{margin-top:26px;scroll-margin-top:130px}
+.sec>h2{font-size:22px;margin-bottom:12px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sec>h2 small{font:500 13px Sarabun;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.card h3{font-size:18px;margin-bottom:4px}
+.mut{color:var(--mut);font-size:14px}
+.tx{white-space:pre-line;font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:7px;background:var(--jungle);color:#f3ead6;border:0;border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer}
+.btn.alt{background:var(--chip);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.b-ok{background:color-mix(in srgb,var(--moss) 22%,transparent);color:var(--moss)}
+.b-no{background:color-mix(in srgb,var(--lat) 18%,transparent);color:var(--lat)}
+.b-mid{background:color-mix(in srgb,var(--gold) 25%,transparent);color:light-dark(#7a5a12,#e6c37a)}
+.chipbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 69px);z-index:10;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.chipbar::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:7px 13px;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--jungle);border-color:var(--jungle);color:#f3ead6}
+input,select{font:16px Sarabun;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+/* home */
+.hello{margin-top:18px;border-radius:20px;background:var(--jungle);color:#f3ead6;padding:20px;position:relative;overflow:hidden}
+.hello .leaf{position:absolute;right:-20px;bottom:-30px;width:200px;height:160px;opacity:.14}
+.hello .k{font:600 clamp(44px,12vw,72px)/1 Prompt;color:var(--gold)}
+.hello h2{font-size:22px;margin:6px 0 4px}
+.hello p{margin:0;opacity:.9;max-width:52ch}
+.hello .row .btn{background:var(--gold);color:#1d1606}
+.stops{display:flex;justify-content:space-between;position:relative;margin-top:18px}
+.stops::before{content:"";position:absolute;left:8px;right:8px;top:7px;height:2px;background:#f3ead64d}
+.stops .fill{position:absolute;left:8px;top:7px;height:2px;background:var(--gold)}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;font:600 10.5px Sarabun;width:28px;color:#f3ead6cc}
+.st i{width:12px;height:12px;border-radius:50%;background:var(--jungle);border:2px solid #f3ead6aa;margin-top:1px}
+.st.done i{background:var(--gold);border-color:var(--gold)}
+.st.on i{width:16px;height:16px;margin-top:-1px;background:#fff;border:3px solid var(--gold)}
+.st.on{color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.dest{position:relative;display:block;border-radius:18px;overflow:hidden;aspect-ratio:4/3;text-decoration:none;color:#fff;background:var(--jungle)}
+.dest img,.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.dest .ov{position:absolute;inset:0;background:linear-gradient(180deg,#0000 35%,#0a1a12e6);display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+.dest .pais{font-size:12px;font-weight:700;letter-spacing:.02em;background:#0006;border-radius:6px;padding:2px 8px;align-self:flex-start;margin-bottom:auto}
+.dest h3{font-size:26px;color:#fff}
+.dest p{margin:2px 0 0;font-size:14px;opacity:.92}
+.ph{position:relative;background:linear-gradient(135deg,var(--jungle),#2f5a3f);overflow:hidden}
+.ph .noimg{position:absolute;inset:0;display:grid;place-items:center;color:#f3ead6;opacity:.5}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.quick a{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink);font-weight:600}
+.quick a svg{color:var(--lat);flex:none}
+/* destination */
+.hero{position:relative;height:clamp(220px,42vw,380px);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));border-radius:0 0 22px 22px;overflow:hidden}
+@media(min-width:1112px){.hero{margin:14px 0 0;border-radius:22px}}
+.hero .ov{position:absolute;inset:0;background:linear-gradient(180deg,#0000 30%,#0a1a12ee);display:flex;flex-direction:column;justify-content:flex-end;padding:18px max(16px,env(safe-area-inset-left,0px));color:#fff}
+.hero h1{font-size:clamp(32px,7vw,50px);color:#fff}
+.hero p{margin:2px 0 0;opacity:.92}
+.ess{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.today{border-left:4px solid var(--lat)}
+.sights{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.sight{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column}
+.sight .ph{aspect-ratio:16/10}
+.sight .b{padding:10px 12px 12px}
+.sight h4{font-size:16px}
+.sight .mut{font-size:13px}
+.zone{font:500 15px Prompt;color:var(--lat);margin:18px 0 8px}
+/* accordion */
+details.day{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+details.day>summary{list-style:none;display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 14px;cursor:pointer}
+details.day>summary::-webkit-details-marker{display:none}
+details.day>summary .dd{font:600 17px Prompt;white-space:nowrap}
+details.day>summary .dd small{display:block;font:500 12px Sarabun;color:var(--mut)}
+details.day>summary .ch{transition:transform .2s;color:var(--mut)}
+details.day[open]>summary .ch{transform:rotate(180deg)}
+details.day[open]>summary{border-bottom:1px solid var(--line)}
+.dbody{padding:12px 16px 16px}
+.today-tag{background:var(--lat);color:#fff;border-radius:6px;font-size:11px;font-weight:700;padding:1px 6px;margin-left:6px}
+.times{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:6px}
+.times li{display:grid;grid-template-columns:62px 1fr;gap:10px;font-size:15px}
+.times b{font:600 15px Prompt;color:var(--lat);white-space:nowrap}
+.plan{font-size:16.5px;line-height:1.55}
+.slink{background:none;border:0;padding:0;color:var(--lat);font-weight:700;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer;font-size:inherit}
+.lbl{font:500 14px Prompt;margin:12px 0 4px}
+/* restaurants */
+.rest{padding:12px 0;border-top:1px solid var(--line)}
+.rest:first-of-type{border-top:0;padding-top:2px}
+.rest .hd{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.rest .hd b{font:500 16px Prompt}
+.rest .p{white-space:nowrap;color:var(--lat);font-weight:700}
+.tag{display:inline-block;font-size:12px;font-weight:600;background:var(--chip);border-radius:6px;padding:1px 7px;margin-right:4px}
+.ml{font-size:14px;font-weight:700}
+/* map */
+.map{position:relative;aspect-ratio:4/3;max-height:520px;width:100%;background:light-dark(#e4dfcf,#14211a);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map text{font:600 12px Sarabun;fill:var(--ink);paint-order:stroke;stroke:light-dark(#e4dfcf,#14211a);stroke-width:4px}
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:4px 14px;margin-top:10px;font-size:14px}
+.legend button{background:none;border:0;padding:4px 0;text-align:left;cursor:pointer;display:flex;gap:8px;align-items:baseline}
+.legend b{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:50%;background:var(--lat);color:#fff;font-size:12px}
+/* lists */
+.li{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.li:first-child{border-top:0;padding-top:0}
+.li .dt{font:600 15px Prompt;white-space:nowrap}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;font-size:15px;margin:8px 0}
+.kv dt{color:var(--mut)}
+.kv dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.ck:first-of-type{border-top:0}
+.ck input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--jungle)}
+.ck.done .tt{text-decoration:line-through;color:var(--mut)}
+.ck .x{margin-left:auto;background:none;border:0;color:var(--mut);font-size:20px;cursor:pointer;padding:0 6px}
+.add{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}
+.prog{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:4px 0 12px}
+.prog i{display:block;height:100%;background:var(--moss)}
+.conv{display:grid;grid-template-columns:1fr 120px;gap:8px}
+.res{font:600 clamp(36px,10vw,52px)/1.1 Prompt;color:var(--jungle);margin:12px 0 2px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .res{color:var(--gold)}}
+:root[data-theme=dark] .res{color:var(--gold)}
+.qt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.qt div{background:var(--chip);border-radius:10px;padding:8px;text-align:center;font-size:14px}
+.qt b{display:block;font:500 16px Prompt}
+.swap{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+/* popover */
+.pop{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:#000a;padding:0}
+@media(min-width:700px){.pop{align-items:center;padding:24px}}
+.pcard{background:var(--card);width:100%;max-width:560px;max-height:88vh;overflow-y:auto;border-radius:20px 20px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+@media(min-width:700px){.pcard{border-radius:20px}}
+.pcard .ph{aspect-ratio:16/9}
+.pcard .b{padding:14px 18px}
+.pcard h3{font-size:24px}
+.pclose{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:22px;cursor:pointer}
+.credit{font-size:12px;color:var(--mut)}
+.empty{color:var(--mut);padding:4px 0}
+.pend{border:1.5px dashed var(--line);background:transparent}
+footer{color:var(--mut);font-size:13px;padding:30px 0 10px}
+[hidden]{display:none!important}
+.backlink{display:inline-flex;align-items:center;gap:4px;margin:12px 0 2px;padding:8px 14px 8px 8px;border-radius:999px;background:var(--card,#fffaf0);border:1px solid color-mix(in srgb,currentColor 18%,transparent);color:inherit;font:600 14px Prompt,sans-serif;text-decoration:none}.backlink:active{opacity:.7}
+.stops{margin-top:56px}
+.st .pair{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:-4px;display:block;line-height:0;pointer-events:none;filter:drop-shadow(0 2px 1px #0004)}
+.pair .j1{animation:jump .9s ease-in-out infinite}.pair .j2{animation:jump .9s ease-in-out .45s infinite}.pair .hrt{animation:beat 1.8s ease-in-out infinite;transform-origin:22px 4px}
+@keyframes jump{0%,100%{transform:translateY(2px)}45%{transform:translateY(-6px)}}
+@keyframes beat{0%,100%{transform:scale(.8);opacity:.7}50%{transform:scale(1.15);opacity:1}}
+@media (prefers-reduced-motion:reduce){.pair .j1,.pair .j2,.pair .hrt{animation:none}}
+.st:first-child .pair{left:0;transform:translateX(-6px)}.st:last-child .pair{left:auto;right:0;transform:translateX(6px)}
+.me{width:32px;height:32px;border-radius:50%;border:2px solid var(--gold);overflow:hidden;display:none;place-items:center;font:600 14px Prompt;color:#fff;flex:none;margin-left:auto}
+.me img{width:100%;height:100%;object-fit:cover}.me.on{display:grid}.me.on+.sync{margin-left:8px}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="lf" viewBox="0 0 220 150"><g fill="#cfe3c2"><path d="M10 140C60 120 120 70 210 10C150 30 80 60 10 140z"/><path d="M40 118l-30-10M62 102l-36-18M86 86l-34-26M110 70l-28-34M134 54l-20-38M158 38l-12-34M118 66l40 4M98 80l46 14M74 96l48 22M52 110l46 30" stroke="#cfe3c2" stroke-width="5" stroke-linecap="round"/><path d="M120 140c10-40 40-70 90-90-20 30-40 60-90 90z" opacity=".7"/></g></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></symbol>
+ </defs>
+</svg>
+
+<header class="nav">
+ <div class="wrap">
+  <svg class="leaf" aria-hidden="true"><use href="#lf"/></svg>
+  <button class="ham" id="ham" aria-label="Abrir menú"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="#inicio"><img src="img/logo.jpg" alt="J&amp;P"><div><b>J&amp;P <em class="forty">Celebrando los 40</em></b><span>Tailandia y Camboya 2027</span></div></a>
+  <span class="me" id="me" role="img"></span>
+  <button class="sync" id="sync" aria-label="Actualizar desde la planilla" title="Actualizar desde la planilla"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></svg></button>
+ </div>
+</header>
+
+<div class="scrim" id="scrim" hidden></div>
+<nav class="drawer" id="drawer" aria-label="Menú">
+ <div class="dhead"><img src="img/logo.jpg" alt=""><div><b style="font:600 17px Prompt">J&amp;P</b><i>Celebrando los 40</i></div></div>
+ <h4>Viaje</h4>
+ <a href="#inicio" data-r="inicio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Destinos</a>
+ <a href="#ruta" data-r="ruta"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8 17c6 0 2-9 8-10"/></svg>Ruta completa</a>
+ <a href="#hospedaje" data-r="hospedaje"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 19V7M3 14h18v5M7 14v-3a2 2 0 0 1 2-2h8a4 4 0 0 1 4 4v1"/></svg>Hospedaje</a>
+ <a href="#traslados" data-r="traslados"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 21l2-6 7-2a2 2 0 0 0 0-4l-7 2-6-6-2 1 3 7-4 1-2-2-1 1 2 4 4 0 1-1"/></svg>Traslados</a>
+ <a href="#tours" data-r="tours"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/></svg>Tours y entradas</a>
+ <a href="#lugares" data-r="lugares"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l3 5H9zM8 8h8l1 4H7zM6 12h12l1 8H5z"/></svg>Lugares y comida por zonas</a>
+ <h4>Antes de salir</h4>
+ <a href="#burocracia" data-r="burocracia"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Burocracia</a>
+ <a href="#checklist" data-r="checklist"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l2 2 3-3M4 13l2 2 3-3M12 7h8M12 14h8M12 20h8"/></svg>Checklist pre viaje</a>
+ <a href="#maleta" data-r="maleta"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="5" y="7" width="14" height="14" rx="3"/><path d="M9 7V5a3 3 0 0 1 6 0v2M9 12h6"/></svg>Maleta</a>
+ <h4>Herramientas</h4>
+ <a href="#conversor" data-r="conversor"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg>Conversor de moneda</a>
+ <a href="#mapa" data-r="mapa"><svg width="20" height="20" viewBox="0 0 24 24"><use href="#pin"/></svg>Google Maps del viaje</a>
+</nav>
+
+<main class="wrap" id="view"></main>
+<div class="pop" id="pop" hidden></div>
+
+<script>
+{
+const RAW0={playas:[["Phi Phi"],["Monkey Beach"],["Long Beach"],["Nui Beach"],["Moo Doo Bay Beach"],["Lana Bay beach"]],
+ruta:[["Fecha","Salida","llegada","Ciudad","Tour","Donde comprar","Precio","Notas","consideraciones"],
+["27-S","8:30","16:35","Barcelona/Doha","","","","Escala en Doha de unas 4 h: el vuelo a Bangkok sale a las 20:25 del mismo día.",""],
+["28-D","","6:40","Doha/Bangkok","Wat Pho (Buda reclinado) a mediodía, Museum Siam (opcional), Wat Arun en lancha por la tarde y atardecer. Cena y paseo por Khao San Road","","","El vuelo sale de Doha el día 27 a las 20:25 y llega a Bangkok el 28 a las 6:40.","Llegada a las 6:40 con jet lag y sin check-in hasta las 14:00: dejar las maletas y descansar hasta mediodía. Wat Pho a pie desde la ciudad vieja. Museum Siam está al lado de Wat Pho (MRT Sanam Chai): museo interactivo sobre la cultura tailandesa, de 1,5 a 2 h, con aire acondicionado, buena pausa del calor. Abre de 10:00 a 18:00 y cierra los lunes, por eso va hoy; si el jet lag pesa, saltarlo. A Wat Arun se cruza el río en lancha desde el muelle de Tha Tien. Khao San está a 15 min en tuk-tuk. COMER: Kolun H o Ten Suns a mediodía (Kolun H cierra a las 15:00 y los lunes, así que hoy es el día), Make Me Mango junto al muelle de Tha Tien, y de cena Thipsamai (pad thai) o Hero Moo Plara en Khao San."],
+["1-S","","","Bangkok","Gran Palacio y Templo del Buda Esmeralda (Wat Phra Kaew) a primera hora, paseo por Sanam Luang. Comida en el mercado de Wang Lang. Baan Silapin (Khlong Bang Luang Artist House, títeres a las 14:00). Foto del Gran Buda de Wat Paknam. Monte Dorado (Wat Saket) al atardecer","","","Foto del Gran Buda de Wat Paknam: la mejor vista es desde fuera del templo, en la terraza de Masonia Tree Coffee Cafe o desde 838 Soi Thoet Thai 26. Wat Paknam está en Phasi Charoen, muy cerca de Baan Silapin: ir después de los títeres y antes del Monte Dorado.","Gran Palacio a las 8:30, cuando abre, antes del calor y los grupos; ropa que cubra hombros y rodillas. Sanam Luang es la explanada de delante del palacio. Para comer, ferry de 5 min desde el muelle de Tha Chang al mercado de Wang Lang, en Thonburi: mercado de comida local, abierto a diario hasta las 18:00. Desde allí, Baan Silapin está a unos 20–25 min en Grab: casa de artistas de madera junto al canal Bang Luang, con espectáculo de títeres tradicional a las 14:00 todos los días menos los miércoles (gratis, con donativo). Llegar un poco antes para coger sitio. El Monte Dorado está a unos 30 min en Grab desde Thonburi y las vistas son mejores al atardecer. COMER: en Wang Lang; mango sticky rice en Kor Panich (cerca del Monte Dorado) y Raan Jay Fai si conseguís reserva. Lunes: Kolun H y Museum Siam cerrados y, según vuestra nota, también Thipsamai. Acostarse pronto: el día 2 hay que salir a las 7:45."],
+["2","10:30","11:45","Bangkok/Siem Reap","Comida y descanso. Compra del pase de 3 días a partir de las 17:00 y atardecer en Pre Rup","Air Cambodia","386","Billete de ida independiente (Booking). Sale de Suvarnabhumi (BKK): salir del hotel hacia las 7:45. Tramitar antes el e-visa de Camboya. Hotel: Central Corner d'Angkor (2–6 mar), entrada desde las 14:00.","El aeropuerto de Siem Reap está a 1 h de la ciudad: hotel hacia las 13:00. Si el pase comprado a las 17:00 no da entrada esa tarde, ver el atardecer desde fuera y cenar en la ciudad."],
+["3-Q","","","Siem Reap","Angkor Wat al amanecer, Bayon, Baphuon y terrazas. Ta Prohm por la tarde","","","Pase de 3 días de Angkor (días 3, 4 y 5)","Descanso de 12:30 a 15:00 por el calor. Para este día basta un tuk-tuk."],
+["4","","","Siem Reap","Banteay Srei, Banteay Samré, Preah Khan, Neak Pean, Ta Som","","","","Banteay Srei está lejos: mejor coche con aire acondicionado y conductor."],
+["5","","","Siem Reap","Tour de Koh Ker (pirámide de Prasat Thom) y Beng Mealea. Noche: Phare Circus","GetYourGuide","","Entradas aparte, salvo que el tour las incluya: Beng Mealea (unos 5 USD, no entra en el pase de Angkor) y Koh Ker (10–15 USD). Al reservar, poner la fecha 5 de marzo (el enlace estaba con el 3).","Recogida en el hotel hacia las 7:30 y vuelta hacia las 16:30–17:00: Koh Ker está a unos 120 km, unas 2 h de carretera. Minivan con aire acondicionado y guía. Comprobar si el tour es privado o en grupo y si incluye la comida. Se quita Roluos. Phare Circus: reservar pronto; da tiempo a descansar en el hotel antes de la función."],
+["6-S","16:50","18:00","Siem Reap/Bangkok","Museo Nacional de Angkor, Artisans Angkor. Por la noche en Bangkok: cena en Ari","Air Cambodia","","Billete de ida independiente (Booking). Llega a Suvarnabhumi (BKK). Hotel: Loly Residence (1383/30 Phahonyothin Rd, Ari), entrada de 14:00 a 00:00.","Salir al aeropuerto de Siem Reap a las 14:30 (1 h de trayecto). Llegada a Suvarnabhumi a las 18:00 y noche tranquila: al día siguiente el tour sale temprano. COMER en Ari: boat noodles en Victory Monument (2 paradas de BTS) y de postre Guss Damn Good o Thongyoy Cafe."],
+["7-D","","","Bangkok","Excursión a Ayutthaya: Wat Yai Chaya Mongkol, Wat Maha That (cabeza de Buda entre raíces), Viharn Phra Mongkol Bophit, Wat Lokayasutharam, Wat Ratchaburana, Wat Phra Si Sanphet. Noche: rooftop bar en Silom o Sukhumvit","Ayutthaya UNESCO","21","Si el tour ya estaba reservado para el día 2, cambiar la fecha.","Domingo: hay más gente, salir temprano. Confirmar con la empresa si recogen en Ari o si hay que ir a un punto de encuentro (por ejemplo, Siam). Comprobar si el tour incluye las entradas de cada templo. El rooftop desde Ari está a 30–40 min en BTS o Grab: si el día de Ayutthaya cansa, dejarlo para el 21 por la noche, cuando estaréis en Silom. COMER: desayuno en Landhaus Bakery (Ari) si el tour sale más tarde."],
+["8","7:35","9:05","Bangkok/Krabi/Phi Phi","Vuelo Suvarnabhumi → Krabi (Bangkok Airways PG261) y ferry a Phi Phi (10:30). Tarde en Loh Dalum, mirador de Phi Phi (Viewpoint) al atardecer y Loh Dalum por la noche","Bangkok Airways","142.12","COMPRADO. Vuelo PG261 de Bangkok Airways, Suvarnabhumi (BKK) 7:35 → Krabi 9:05, turista, 2 asientos elegidos. 142,12 € los dos. Incluye maleta de 20 kg, 7 kg de mano, comida a bordo y la sala Boutique Lounge (Concourse A, planta 2, cerca de la puerta A3, abre a las 4:30). Salir del hotel de Ari hacia las 5:30 (unos 45 min en Grab).","Del aeropuerto de Krabi al muelle de Klong Jilad, unos 30 min: llegada hacia las 9:45–10:00. Coger el ferry de las 10:30 (Seatran, unas 2 h, llega hacia las 12:30). Si hay retraso, quedan los de las 12:30 y 13:30. Confirmar horarios al reservar. Desayuno en la sala VIP y a bordo. El mirador se sube en unos 30 min: salir sobre las 17:30. Después, bajar a Loh Dalum para la noche: bares en la playa con espectáculos de fuego. Hay mucha fiesta; si no apetece quedarse hasta tarde, basta con cenar y ver el espectáculo."],
+["9","","","Phi Phi","Mañana: paseo por Ton Sai Village. TOUR PRIVADO en longtail desde mediodía hasta el atardecer: Maya Bay, Pileh Lagoon, Viking Cave, Loh Samah, Monkey Beach, Nui Beach, Bamboo Island y Mosquito Island","","","• A mediodía Maya Bay y Pileh se llenan de barcos, y Maya Bay tiene hora de cierre. Hay que confirmarla con el barquero. Una opción es empezar por Bamboo y Mosquito y dejar Maya Bay y Pileh para el final, si da tiempo.\n• En medio día quizá no dé tiempo a las ocho paradas. Si hay que quitar alguna, Monkey Beach y Nui Beach son las más fáciles de quitar.\n• Horario de Maya Bay: abre a las 7:00. Unas fuentes dicen que cierra a las 18:00 con última entrada a las 17:00, y otras que cierra a las 17:00: contar con las 17:00. Llegar entre las 15:30 y las 16:00 para tener una hora en la playa (hay un límite de visitantes por hora).\n• Orden propuesto: 12:00 salida de Tonsai → Bamboo y Mosquito (snorkel) → hacia las 15:00, Viking Cave y Loh Samah → 15:30–16:00 Maya Bay → Pileh Lagoon antes de las 17:30 → vuelta a Tonsai con la puesta de sol (hacia las 18:30).\n• Fotos: en Maya Bay, cuanto antes se llegue, más turquesa se ve el agua (mejor a las 15:30 que a las 16:30); al bajar el sol, parte de la playa queda en sombra por los acantilados. La mejor luz es la hora dorada, de 17:30 a 18:30: Pileh (puede quedar en sombra pronto) y el regreso en barco con los acantilados a contraluz. Un filtro polarizador o el modo HDR del móvil ayudan con los reflejos del agua.","Mañana sin prisa: Ton Sai Village se recorre a pie (no hay coches), con callejuelas, tiendas, cafés y el muelle. Comer algo antes de salir. El tour sale hacia las 12:00 desde el muelle de Tonsai y vuelve al atardecer. A mediodía Maya Bay y Pileh están llenas de barcos de Phuket y Krabi, y Maya Bay tiene horario de cierre: confirmarlo con el barquero y acordar el orden (por ejemplo, empezar por Bamboo y Mosquito y dejar Maya Bay y Pileh para el final, cuando se van los grupos, si el horario lo permite). Con medio día puede no dar tiempo a todas las paradas: si hay que recortar, Monkey Beach y Nui Beach son las más fáciles de quitar. En Maya Bay no se puede nadar y la tasa del parque nacional se paga aparte. Cerrar precio, horario y ruta con el barquero antes de salir. Ya no hay día de reserva por mal tiempo: si el día 9 hace malo, intentar una salida corta a primera hora del 10, antes del barco a Railay."],
+["10-Q","","","Phi Phi/Railay","Barco a Railay. Tarde en Railay West y atardecer","","","Hotel: Railay Bay Resort & Spa (entre Railay West y East; recepción en el lado este). Reserva de Trip.com nº 1598743312829481.","Hay barcos de Phi Phi a Railay; confirmar horarios al reservar. Si el barco sale tarde, aprovechar la mañana en Long Beach o en el mirador. Railay West es la playa del atardecer."],
+["11","","","Railay","Phra Nang Beach y cueva de Phra Nang, mirador y laguna de Railay, kayak entre los acantilados","","","","Phra Nang a primera hora, antes de que lleguen los barcos de excursión. Ir por cuenta propia, sin tour: desde Railay se llega a pie (unos 10 min desde Railay East por el sendero junto a la cueva). El sendero al mirador y la laguna es empinado y con cuerdas: hacerlo por la mañana, con calzado que agarre. Kayak por la tarde."],
+["12","","","Railay/Ao Nang","Mañana en Railay: Tonsai Beach o clase de escalada. Tarde: longtail a Ao Nang. Atardecer en la playa de Ao Nang (ultimo horario)","","","Hotel: Haweli Guest House Aonang Terrace (Ao Nang Beach), reservado en Booking. Entrada de 14:00 a 23:00.","Hacer el check-out y dejar las maletas en la recepción mientras se aprovecha la mañana. Longtail compartido de Railay a Ao Nang: unos 100–150 baht por persona (confirmar), de 8:00 a 18:00; sale cuando se llena, así que no dejarlo para el último. Con maletas es mejor salir desde Railay East, que tiene muelle flotante; desde Railay West hay que entrar en el agua. Viernes: en Krabi Town suele haber mercado nocturno el fin de semana (confirmar), a unos 30 min de Ao Nang."],
+["13-S","","","Ao Nang","TOUR PRIVADO a Hong Islands desde Ao Nang: Koh Lao Lading (Lao Lading Beach), Hong Lagoon, playa de Koh Hong y banco de arena de Koh Pak Bia y Koh Rai. Tarde libre en Ao Nang: subida a pie al mirador de Kuan Nom Saow (restaurante con vistas)","","","Kuan Nom Saow está en Khao Thong, al norte de Ao Nang: confirmar distancia y si hace falta Grab hasta el inicio del sendero. Subir a última hora de la tarde, con menos calor, y llevar agua.\nLao Lading Beach: no ir a la hora de comer, porque se llena de gente.","Sábado: más gente en los tours. Salir hacia las 8:00 para llegar a Lao Lading antes que los grupos. La entrada a Hong Lagoon depende de la marea: con marea muy baja solo se entra en kayak o nadando, así que cuadrar la hora con el barquero. El banco de arena de Pak Bia solo aparece con marea baja. Koh Daeng (snorkel) es la parada más prescindible. Las Hong Islands están en un parque nacional y la entrada se suele pagar aparte, en efectivo: preguntar si está incluida. Cerrar precio y ruta antes de salir. Desde Ao Nang el trayecto es más corto que desde Railay, así que también sirve un longtail privado (más barato que la lancha rápida, pero más lento)."],
+["14-D","10:25","12:20","Ao Nang/Krabi/Chiang Mai","Vuelo Krabi → Chiang Mai (Thai AirAsia FD3073, 10:25–12:20). Tarde: Jing Jai Market (si da tiempo), Wat Phra Singh, Wat Chedi Luang y calle Wua Lai. Noche: Puerta Tha Phae (souvenirs y puestos locales) y Sunday Walking Street (mercado de artesanía)","trip.com","192","Compramos el vuelo en Trip.com . Reserva: 1598743656140321\nJing Jai Market: el mercado de fin de semana es por la mañana y suele cerrar a primera hora de la tarde; con la llegada a las 12:20 puede que ya esté cerrando. Confirmar horario. Es el único día de fin de semana en Chiang Mai.\nCalle Wua Lai: barrio de los plateros, al sur de la ciudad vieja (puerta Chiang Mai), a unos 10 min a pie de Wat Chedi Luang; allí está Wat Sri Suphan, el templo de plata. Su mercado callejero es solo los sábados, así que no os coincide.","Plan actual: Salir del hospedaje de Ao Nang a las 7:30 directamente al aeropuerto de Krabi (30–40 min) para el vuelo de las 10:25. Asientos: lado izquierdo, ventanilla A (vista de la bahía de Phang Nga al despegar y de las montañas al llegar; en marzo puede haber bruma por las quemas). Llegada a Chiang Mai a las 12:20: Grab a la ciudad vieja (unos 15 min) y dejar las maletas. Tarde: Wat Phra Singh y Wat Chedi Luang a pie; si se hacen hoy, la mañana del día 17 queda más libre. Desde las 16:00, Sunday Walking Street por Ratchadamnoen Rd desde la puerta Tha Phae, hasta las 22:00–23:00: el mejor mercado de artesanía, café y té de la ciudad. Cenar en los puestos. Alojarse en la ciudad vieja para ir andando."],
+["15","","","Chiang Mai","MAIIAM, Bo Sang (sombrillas pintadas) y San Kamphaeng (seda y tejidos). Khao soi para comer. Noche: Salt & Fire Rooftop Bar","","","Salt & Fire Rooftop Bar: confirmar ubicación y horario. Si no encaja hoy, sirve para la noche del 16, después de Doi Suthep.","Lunes: el MAIIAM abre (cierra los martes), por eso va hoy. Bo Sang y San Kamphaeng están en la misma carretera al este de la ciudad: día de compras de artesanía. Mejor con coche y conductor o Grab."],
+["16","","","Chiang Mai","Clase de cocina por la mañana. Tarde: Wat Umong y Baan Kang Wat (cafés y talleres DIY de artesanía). Atardecer en Wat Phra That Doi Suthep","","","Reservar la clase de cocina","Wat Umong y Baan Kang Wat (aldea de artistas: cerámica, artesanía) están juntos, al pie de la montaña; confirmar que Baan Kang Wat abre los martes. Doi Suthep está a 30 min de allí en Grab o songthaew."],
+["17-Q","14:00","17:25","Chiang Mai/Chiang Rai","Mañana: Wat Lok Moli a primera hora, Wat Chiang Man y mercado Warorot con el mercado de flores Ton Lam Yai (café, té y artesanía). Masaje tailandés antes del bus. Bus a Chiang Rai","Greenbus","","Bus Greenbus (unas 3 h); comprar en greenbusthailand.com o 12go.asia, 1–2 semanas antes, clase VIP. Sale de la Arcade Bus Terminal 3 y llega a la Terminal 1 de Chiang Rai, en el centro.","Empezar a las 8:00 en Wat Lok Moli (abre a las 6:00, entrada gratis): templo lanna del siglo XIV con una gran chedi de ladrillo, justo fuera de la puerta norte (Chang Phueak). Después, Wat Chiang Man, el templo más antiguo de Chiang Mai, en la esquina noreste de la ciudad vieja (unos 15 min a pie). Desde allí, Warorot está a unos 15 min a pie o 5 en Grab; al lado está Ton Lam Yai, el mercado de flores. Es buen momento para comprar café y té del norte. Si sobra tiempo, masaje tailandés de 1 h antes de comer. Dejar el check-out hecho y las maletas en el hotel. Salir de Chiang Mai hacia las 12:00. Llegar a la estación 30 min antes (15 min en Grab desde la ciudad vieja). Noche: Night Bazaar de Chiang Rai (ropa, accesorios, maletas; todo muy barato)."],
+["18","","","Chiang Rai","Templo Blanco a las 8:00, después Baan Dam y Templo Azul. Tarde: plantación de té (Choui Fong). Noche: Torre del Reloj","","","","Templo Blanco a las 8:00, cuando abre, en Grab (unos 20 min desde Chiang Rai). Después Baan Dam y Templo Azul, que están al norte: Baan Dam abre a las 9:00 y cierra de 12:00 a 13:00. Choui Fong está a unos 45 min al norte, con tienda de té y vistas a las terrazas; Doi Mae Salong es otra opción de té, más lejos (1,5 h). Mejor con coche y conductor todo el día."],
+["19","18:40","19:55","Chiang Rai/Bangkok","Mañana y primera hora de la tarde: Wat Huay Pla Kang y últimas compras de té y café. Vuelo a Bangkok (Don Mueang) a las 18:40. Noche tranquila: cena cerca del hotel","Thai AirAsia","37","Vuelo Thai AirAsia FD3198, turista, Airbus A320. Chiang Rai (CEI) 18:40 → Bangkok Don Mueang (DMK), terminal 2, 19:55 (1 h 15 min).","Dejar el check-out hecho y las maletas en el hotel. El aeropuerto de Chiang Rai está a unos 15 min del centro: salir del hotel hacia las 16:45 para estar 1 h 30 antes. Comprobar si la tarifa incluye maleta facturada: en AirAsia se paga aparte. Don Mueang está al norte de Bangkok: de allí a Charoen Krung / Talat Noi, unos 45–60 min en Grab (un viernes por la noche puede haber tráfico). Con la llegada a las 19:55 ya no da tiempo al Train Night Market Srinakarin: abre de jueves a domingo, así que se puede pasar al domingo 21 por la noche, en lugar de Patpong."],
+["20-S","","","Bangkok","Mañana: mercado del tren de Maeklong y mercado flotante de Damnoen Saduak. Tarde: compras en Pratunam y Platinum, masaje y paseo por el Parque Benjakitti. Noche: crucero nocturno por el río Chao Phraya","","","","Tour de medio día con recogida hacia las 7:00; vuelta a primera hora de la tarde. Parque Benjakitti: gratis, con una pasarela elevada entre los árboles y los rascacielos detrás. Ir hacia las 17:00, cuando baja el calor (MRT Queen Sirikit National Convention Centre, unos 20 min desde Pratunam), y dejar margen para llegar al muelle del crucero. Reservar el crucero con cena con antelación."],
+["21-D","","","Bangkok","Mañana: mercado de Chatuchak. Tarde: Jim Thompson House, BACC y zona de Siam (MBK, Siam Square, Siam Paragon). Noche: mercado nocturno de Patpong","","","","Chatuchak solo abre el fin de semana: ir pronto, antes del calor (MRT Chatuchak Park o BTS Mo Chit). Después, BTS hasta National Stadium: Jim Thompson, el BACC (cierra los lunes, por eso va hoy) y, enfrente, MBK (souvenirs; réplicas de ropa de marca en la 3.ª planta). Siam Square y Siam Paragon están al lado, andando. Por la noche, BTS de Siam a Sala Daeng (2 paradas) para Patpong. COMER: en Chatuchak; chocolate en Kad Kokoa o Tempered (Ploenchit, 1 parada de Siam; Kad Kokoa cierra a las 17:00); cena callejera en Sala Daeng o, si os quedáis por Silom, Krua Aroy-Aroy o Polo Fried Chicken otro día."],
+["22-S","","","Bangkok","Mañana: Talat Noi, Song Wat, Chinatown de día y Wat Traimit (Buda de oro). Tarde: ICONSIAM y compras de última hora. Noche: comida callejera en Chinatown (Yaowarat)","","","Song Wat Road une Talat Noi con Chinatown: calle de almacenes antiguos, cafés y tiendas. Se recorre a pie de camino a Wat Traimit.","Empezar por Talat Noi, sin prisa: callejones, arte urbano, talleres antiguos y cafés escondidos junto al río. Mejor a primera hora, con menos calor y menos gente. Lunes: el BACC está cerrado (ya va el día 21). Wat Traimit está en Chinatown, a pie desde Talat Noi; confirmar el horario del museo del templo. A ICONSIAM se llega en el barco gratuito desde el muelle de Saphan Taksin, y para volver a Chinatown hay barcos hasta el muelle de Ratchawong. Chinatown se anima a partir de las 18:00. COMER: desayuno de patonggo en Chinatown, comida en Khao Gaeng Jek Pui (curry), postre en Bokkia junto a ICONSIAM y cena en Yaowarat (Nai Mong Hoy Tod, Hua Seng Hong) o en Naam 1608, junto al río. Acostarse pronto: el 23 hay que salir hacia Suvarnabhumi a las 5:45."],
+["23","9:45","20:45","Bangkok/Barcelona","","","","",""]],
+hosp:[["Ciudad","Fechas","Noches","Barrio sugerido","Qué hacer en el barrio","Transporte","Hotel","Canal de reserva","Precio total","Quién pagó","Dónde comer (recomendaciones)","Notas"],
+["Bangkok","28 feb–2 mar","2","Ciudad vieja (Rattanakosin), junto al río: Tha Tien, Phra Athit o Banglamphu","","Llegada a Suvarnabhumi (BKK): Grab o taxi, unos 45 min. En la zona: a pie, barcos del río (Chao Phraya Express) y Grab. El día 2 salir hacia BKK a las 7:45","The Royal ThaTien Village (Tha Tien, ciudad vieja). Habitación Doble Clásica con balcón, Edificio A","Booking","52.49 €","Jorge","","RESERVADO. 2 noches, del domingo 28 de febrero al martes 2 de marzo. Falta añadir el nº de confirmación y confirmar si está pagado. Llegan a las 6:40: pedir check-in anticipado o dejar las maletas."],
+["Siem Reap","2–6 mar","4","Centro, cerca del río Siem Reap","","Aeropuerto a 1 h: transfer del hotel. Templos: tuk-tuk el día 3 y coche con aire y conductor los días 4 y 5","Central Corner d'Angkor (Siem Reap). 1 habitación","Agoda","105.00 €","Jorge","","RESERVA CONFIRMADA Y PAGADA (105 €, pagó Jorge). 4 noches, del martes 2 al sábado 6 de marzo. Entrada desde las 14:00; salida a las 12:00. Pedir check-in anticipado o dejar las maletas. El 6 salimos al aeropuerto a las 14:30: pedir dejar las maletas tras el check-out. Preguntar si el hotel hace el transfer desde y hacia el aeropuerto (1 h)."],
+["Bangkok","6–8 mar","2","Ari","","Llegada a BKK a las 18:00: Airport Rail Link hasta Phaya Thai y BTS hasta Ari, o Grab. El 8, vuelo a Krabi a las 7:35 desde Suvarnabhumi: salir hacia las 5:30 en Grab","Loly Residence (1383/30 Phahonyothin Road, Phaya Thai; entre BTS Ari y Saphan Khwai)","Booking","48.00 €","Jorge","","RESERVADO. 2 adultos, 2 noches, del sábado 6 al lunes 8 de marzo. Entrada de 14:00 a 00:00; salida de 8:00 a 11:00. El 8 hay que salir hacia las 5:30: avisar al anfitrión y dejar la cuenta pagada la noche antes."],
+["Phi Phi","8–10 mar","2","Tonsai Village, hacia Loh Dalum","","Llegada en ferry desde Klong Jilad (Krabi). En la isla todo a pie. El 10, barco a Railay","Sunflower Boathouse (102 Moo 7, Phi Phi Don; junto a la playa de Loh Dalum, en el extremo norte). Habitación Superior, 1 cama grande","Booking","96.91 €","Jorge","","RESERVADO. 2 noches, del lunes 8 al miércoles 10 de marzo. A unos 800 m del muelle de Tonsai (10 min a pie con maletas). Tiene su propio bar en la playa (Sunflower Beach Bar). Música alta por la noche desde la playa: llevar tapones."],
+["Railay","10–12 mar","2","Entre Railay West y East","","Llegada en barco desde Phi Phi. Dentro de Railay todo a pie. El 12, longtail a Ao Nang desde Railay East","Railay Bay Resort & Spa (145 Moo 2, Ao Nang; entre Railay West y Railay East). Habitación Doble Deluxe Railay","Trip.com","310.74 €","Jorge","","RESERVA CONFIRMADA en Trip.com. Nº de reserva: 1598743312829481. 2 noches, del miércoles 10 al viernes 12 de marzo. Recepción en el lado este; piscina y desayuno hacia el oeste. Phra Nang y el sendero al mirador a unos 11–12 min a pie."],
+["Ao Nang","12–14 mar","2","Cerca de la playa de Ao Nang","","Llegada en longtail desde Railay. Aeropuerto de Krabi a 30–40 min. El 14, salir a las 7:30 para el vuelo de las 10:25","Haweli Guest House Aonang Terrace (Haweli Restaurant, 81180 Ao Nang Beach)","Booking","55.60 €","Jorge (pendiente de cobro)","","RESERVADO en Booking. 2 noches, del viernes 12 al domingo 14 de marzo. Entrada de 14:00 a 23:00; salida de 8:00 a 12:00. El 14 salimos a las 7:30: avisar y dejar la cuenta pagada la noche antes."],
+["Chiang Mai","14–17 mar","3","Ciudad vieja","","Aeropuerto a 15 min en Grab. El 17, bus a Chiang Rai desde la Arcade Bus Terminal 3 (15 min en Grab)","99 The Gallery Hotel (99 Inthawarorot Rd, Si Phum; ciudad vieja, a unos 150 m de Wat Phra Singh). Habitación Doble Estándar","Booking","76.94 €","Pendiente de pago","","RESERVADO en Booking. Nº de confirmación: 5469493107. PIN: 8623. 3 noches, del domingo 14 al miércoles 17 de marzo. 2.848,04 THB, se paga allí en THB. Check-in desde las 15:00: pedir dejar las maletas."],
+["Chiang Rai","17–19 mar","2","Centro, cerca de la Torre del Reloj","","Llegada en bus a la Terminal 1 (centro). Aeropuerto a 15 min. El 19, vuelo a Bangkok a las 18:40","Baan Jaru (1003 Chet Yot Road, T. Vieng, A. Muang, Chiang Rai)","Booking","43.00 €","Jorge","","RESERVADO en Booking. 2 noches, del miércoles 17 al viernes 19 de marzo. Entrada de 14:00 a 22:00; salida de 7:00 a 12:00. El 19 pedir dejar las maletas en el hotel."],
+["Bangkok","19–23 mar","4","Chinatown / Talat Noi","","Llegada a las 19:55 a Don Mueang (DMK): Grab, unos 45–60 min. El 23 salir hacia Suvarnabhumi a las 5:45","Pho Place (99 Trok Pho / Soi Yaowarat 7, Samphanthawong; Chinatown)","Booking","84.02 €","Jorge","","RESERVADO. 4 noches, del viernes 19 al martes 23 de marzo. Metro: MRT Wat Mangkon (9 min) o Hua Lamphong (8 min). Recepción 24 h: avisar de la llegada hacia las 21:00 y de la salida del 23 a las 5:45."]],
+vuelos:[["Estado","Día","Fecha","Tipo","Trayecto","Compañía","Nº vuelo / bus","Sale de","Hora salida","Llega a","Hora llegada","Pasajeros","Nº de reserva","Comprado en","Canal de reserva","Precio (€)","Incluye","Notas"],
+["Comprado","Sáb","27 feb","Avión","Barcelona → Doha","Qatar","QR138","Barcelona-El Prat (BCN)","8:30","Hamad, Doha (DOH)","16:35","2","1A/9HDNOC","","","","","Escala de unas 4 h en Doha."],
+["Comprado","Sáb","27 feb","Avión","Doha → Bangkok","Qatar","QR838","Doha (DOH)","20:25","Bangkok, Suvarnabhumi (BKK)","6:40 (dom 28 feb)","2","QR/9HDNOC","","","","","Llega el domingo 28 a las 6:40. Check-in del hotel a las 14:00."],
+["Comprado","Mar","2 mar","Avión","Bangkok → Siem Reap","Cambodia Angkor Air","K6729","Bangkok, Suvarnabhumi (BKK)","10:30","Siem Reap-Angkor (SAI)","11:45","2","K6728","Booking","","376.29 €","2 piezas de mano de 7 kg y 2 facturadas de 32 kg","Precio de ida y vuelta. Salir del hotel hacia las 7:45. Tramitar antes el e-visa de Camboya."],
+["Comprado","Sáb","6 mar","Avión","Siem Reap → Bangkok","Cambodia Angkor Air","K6728","Siem Reap-Angkor (SAI)","16:50","Bangkok, Suvarnabhumi (BKK)","18:00","2","SKDRLI","Booking","","","","Misma reserva que el vuelo del 2 mar. Salir al aeropuerto a las 14:30."],
+["Comprado","Lun","8 mar","Avión","Bangkok → Krabi","Bangkok Airways","PG261","Bangkok, Suvarnabhumi (BKK)","7:35","Krabi (KBV)","9:05","2","FXHDAR","Booking","","137.00 €","Maleta de 20 kg, 7 kg de mano, comida a bordo, sala Boutique Lounge","Sala: Concourse A, planta 2, cerca de la puerta A3, abre a las 4:30. Salir del hotel de Ari hacia las 5:30."],
+["Por comprar","Lun","8 mar","Ferry","Krabi → Phi Phi","Seatran (opción)","","Muelle de Klong Jilad, Krabi","10:30","Muelle de Tonsai, Phi Phi","12:30 aprox.","2","","","","","","Del aeropuerto al muelle, unos 30 min. Si hay retraso, ferris a las 12:30 y 13:30."],
+["Por comprar","Mié","10 mar","Barco","Phi Phi → Railay","","","Muelle de Tonsai, Phi Phi","Por confirmar","Railay","","2","","","","","","Confirmar horarios al reservar."],
+["Por comprar","Vie","12 mar","Longtail","Railay → Ao Nang","Longtail compartido","","Railay East (muelle flotante)","Antes de las 18:00","Playa de Ao Nang","","2","","Se paga en el momento","","","","Unos 100–150 baht por persona. Sale cuando se llena."],
+["Comprado","Dom","14 mar","Avión","Krabi → Chiang Mai","Thai AirAsia","FD3073","Aeropuerto de Krabi (KBV)","10:25","Chiang Mai (CNX)","12:20","2","1598743656140321","Trip.com","","192.18 €","Mano y facturada","Salir de Ao Nang a las 7:30. Asientos: lado izquierdo, ventanilla A."],
+["Por comprar","Mié","17 mar","Bus","Chiang Mai → Chiang Rai","Greenbus","","Arcade Bus Terminal 3","14:00","Chiang Rai, Terminal 1","17:25","2","","","","","","Comprar en greenbusthailand.com o 12go.asia, clase VIP."],
+["Comprado","Vie","19 mar","Avión","Chiang Rai → Bangkok","Thai AirAsia","FD3198","Chiang Rai (CEI)","18:40","Bangkok, Don Mueang (DMK), terminal 2","19:55","2","1598743736900129","Trip.com","","113.82 €","Turista, Airbus A320","Salir del hotel hacia las 16:45. Comprobar si incluye maleta facturada."],
+["Comprado","Mar","23 mar","Avión","Bangkok → Doha","Qatar","QR839","Bangkok, Suvarnabhumi (BKK)","9:45","Doha (DOH)","12:50","2","","","","","","Salir hacia Suvarnabhumi a las 5:45."],
+["Comprado","Mar","23 mar","Avión","Doha → Barcelona","Qatar","QR141","Doha (DOH)","15:55","Barcelona-El Prat (BCN)","20:45","2","","","","","",""]],
+comer:[["Ciudad","Zona / barrio","Nombre del local","Tipo","Especialidad","Qué pedir","Precio por persona","¿Reserva?","Horario / días de cierre","Día previsto","Notas"],
+["Bangkok","Ciudad vieja (Tha Tien, junto a Wat Pho)","Make Me Mango","Pastelería","Postres de mango con vistas a Wat Arun","Smoothie de mango, sago y coco; mango sticky rice","€€","No","Todos los días 10:30–20:00","28 feb","67 Maha Rat Rd. Encaja entre Wat Pho y el barco a Wat Arun."],
+["Bangkok","Ciudad vieja (Giant Swing)","Kolun H (Kolun Hainanese Noodles)","Restaurante","Fideos hainaneses; Bib Gourmand Michelin 2026","Fideos con costilla y panceta de cerdo; sopa de cabra con pimienta","€","No","Mar–dom 8:00–15:00; cierra los lunes","28 feb (mediodía)","110/1 Mahannop Rd, a 9 min del MRT Sam Yot."],
+["Bangkok","Ciudad vieja (Phra Nakhon)","Ten Suns","Restaurante","Ternera estofada; recomendado en la guía Michelin","Bowl de ternera (la de Kobe), con o sin caldo, con fideos o arroz","€€","No","Confirmar","28 feb o 1 mar (mediodía)","Casa-tienda antigua en la ciudad vieja."],
+["Bangkok","Ciudad vieja (Khao San, Talat Yot)","Hero Moo Plara","Restaurante","Brochetas a la brasa y cocina con plara (pescado fermentado)","Brochetas de cerdo, salchichas y pollo","€","No","24 horas","28 feb (cena)","En la entrada del mercado Talat Yot, al lado de Khao San Road."],
+["Bangkok","Ciudad vieja (Maha Chai Rd, junto al Monte Dorado)","Thipsamai","Restaurante","Pad thai","Superb Pad Thai (envuelto en tortilla, con gambas)","€€","No","Según vuestra nota, cierra los lunes; confirmar","28 feb (cena)","Suele haber cola. Pedir el Signature Dish."],
+["Bangkok","Ciudad vieja (Maha Chai Rd, junto al Monte Dorado)","Raan Jay Fai","Restaurante","Comida callejera con 1 estrella Michelin","Tortilla de cangrejo, tom yum seco","€€€","Sí","Confirmar días; reservar con semanas o meses de antelación","28 feb o 1 mar","Misma calle que Thipsamai. Sin reserva, colas de horas."],
+["Bangkok","Ciudad vieja (Tanao Rd, Democracy Monument)","Kor Panich (K. Panich Sticky Rice)","Pastelería","Mango sticky rice","Mango sticky rice","€","No","Confirmar","1 mar","A 10 min del Monte Dorado."],
+["Bangkok","Ciudad vieja (canal Khlong Maha Nak)","Pad Thai & Tom Yum 2","Restaurante","Pad thai y tom yum","Pad thai, tom yum","€","No","Confirmar","1 mar","El canal Maha Nak empieza junto al Monte Dorado. Confirmar nombre exacto."],
+["Bangkok","Ari / Phaya Thai","Thongyoy Cafe","Pastelería","Postres tailandeses y asiáticos en un café con plantas","Set de postres tailandeses, cheesecake de maracuyá","€€","No","Todos los días 9:30–21:30","6–8 mar","Soi Ari 4."],
+["Bangkok","Ari / Phaya Thai","Guss Damn Good","Heladería","Helado artesanal, más de 40 sabores en rotación","B-Cube, Joy","€€","No","Todos los días 10:00–23:00","6–8 mar","1199 Phahonyothin Rd, Ari."],
+["Bangkok","Ari / Phaya Thai","Landhaus Bakery","Panadería","Panadería alemana en una villa con jardín","Panes, pretzels y cruasanes","€€","No","Confirmar","7 u 8 mar (desayuno)","Phahonyothin, zona Ari."],
+["Bangkok","Ari / Phaya Thai (Victory Monument)","Puestos de boat noodles","Comida callejera","Boat noodles: fideos en caldo intenso, en cuencos pequeños","Varios cuencos de cerdo o ternera","€","No","Mediodía y noche","6 u 8 mar","Varios puestos en el mismo callejón junto al canal."],
+["Bangkok","Chatuchak (MRT Kamphaeng Phet)","Mercado Or Tor Kor","Mercado","Mercado de productos frescos y comida tailandesa","Fruta (mango), curris para llevar, dulces tailandeses","€","No","Todos los días; mejor por la mañana","8 mar","Confirmar horario."],
+["Bangkok","Chatuchak / Lat Phrao","Baan Dok Pud","Pastelería","Dulces tailandeses clásicos","Luk chup, kanom tom, foi thong","€","No","Mar–dom; confirmar horario","8 mar","Lat Phrao Soi 48, al norte."],
+["Bangkok","Chatuchak","Mercado de fin de semana de Chatuchak","Comida callejera","Puestos de comida dentro del mercado","Pollo frito","€","No","Sábados y domingos","21 mar","Solo fines de semana."],
+["Bangkok","Siam / Ploenchit","Kad Kokoa (Velaa Langsuan)","Chocolatería","Chocolate tailandés de origen","Bebidas y cócteles de cacao, tabletas para llevar","€€","No","Todos los días 8:00–17:00","21 mar","Langsuan, cerca del BTS Chit Lom."],
+["Bangkok","Siam / Ploenchit","Tempered","Chocolatería","Chocolatero tailandés con cacao de productores tailandeses","The Scarlet (panna cotta de chocolate blanco con frambuesa)","€€","No","Todos los días 8:00–18:00","21 mar","Soi Ruamrudee 2, Ploenchit."],
+["Bangkok","Banthat Thong (Chula), cerca de Siam","Jeh O Chula","Restaurante","Tom yum; muy famoso","Mama tom yum (fideos en tom yum con marisco y cerdo)","€€","No","Abre por la tarde y cierra tarde; confirmar","21 mar (noche)","Suele haber cola. Cerca de MBK."],
+["Bangkok","Silom / Sala Daeng","Comida callejera de Sala Daeng","Comida callejera","Puestos de comida y restaurantes locales","Satay, pescado, roti","€","No","Sobre todo por la noche","21 mar (noche, con Patpong)","Junto al BTS Sala Daeng."],
+["Bangkok","Silom (Pan Road)","Krua Aroy-Aroy","Restaurante","Cocina tailandesa casera","Massaman de pollo (imprescindible), khao soi, pasteles de pescado, curry verde","€","No","Confirmar (cierra temprano)","19–23 mar","Junto al templo hindú Sri Maha Mariamman."],
+["Bangkok","Silom / Lumphini","Polo Fried Chicken","Restaurante","Pollo frito con ajo crujiente","Pollo frito, som tam, arroz glutinoso","€","No","Confirmar","19–23 mar","Soi Polo, junto al parque Lumphini (MRT Lumphini)."],
+["Bangkok","Silom / Lumphini","Food court de Dusit Central Park","Restaurante","Food court con puestos variados","Variado","€","No","Horario del centro comercial","19–23 mar","Frente al parque Lumphini, al final de Silom."],
+["Bangkok","Silom / Sathorn","Brioche From Heaven","Panadería","Brioches y tartaletas","Brioche de pecana, tartaleta de yuzu, banoffee","€€","No","Todos los días 9:30–19:30","19–23 mar","156 Naradhiwas Rd."],
+["Bangkok","Silom / Sathorn","AndJo Atelier Pâtisserie","Pastelería","Pastelería francesa","Macarons, tarta de higos (encargar antes), tartaleta de maracuyá","€€","No","Mar–dom 9:00–18:00; cierra los lunes","20 o 21 mar","1741 Chan Kao Rd, Sathorn."],
+["Bangkok","Charoen Krung / Bang Rak","Sarnies","Panadería","Panadería y brunch en una casa-tienda antigua","Pan de masa madre, brunch","€€","No","Todos los días 7:00–22:00","20–22 mar (desayuno)","Charoen Krung Soi 44."],
+["Bangkok","Charoen Krung / Bang Rak","Homu","Pastelería","Dulces japoneses (wagashi)","Daifuku de judía roja, dango de sakura, raindrop cake, warabi mochi","€€","No","Todos los días 8:00–18:00","20–22 mar","32 Charoen Krung Soi 44, al lado de Sarnies."],
+["Bangkok","Charoen Krung / Bang Rak","Prachak Pet Yang","Restaurante","Pato asado, desde 1909","Pato asado con arroz o fideos","€","No","Confirmar","19–23 mar","Charoen Krung Rd, cerca del BTS Saphan Taksin."],
+["Bangkok","Charoen Krung / Bang Rak","The Mandarin Oriental Shop","Pastelería","Pastelería francesa del hotel Mandarin Oriental","Macarons, petits entremets, galletas sablé","€€€","No","Confirmar","19–23 mar","Oriental Avenue, junto al hotel."],
+["Bangkok","Charoen Krung / Bang Rak (Surawong)","Yellow Spoon Pastry","Pastelería","Repostería de estilo occidental","Sticky date pudding, canelés, tarta de merengue de limón","€€","No","Confirmar","19–23 mar","Surawong queda entre Silom y Charoen Krung."],
+["Bangkok","Sukhumvit (Soi 26)","Rung Rueang Pork Noodles","Restaurante","Fideos de cerdo; local muy famoso","Fideos de cerdo","€","No","Abre por la mañana y cierra a media tarde; confirmar","20 mar (con Benjakitti)","No muy lejos del parque Benjakitti."],
+["Bangkok","Chinatown / Talat Noi","Naam 1608","Restaurante","Cocina tailandesa a orillas del río","Confirmar carta","€€","Recomendable","Confirmar","22 mar (cena)","En Talat Noi, junto al río; mejor al atardecer."],
+["Bangkok","Chinatown (Yaowarat)","Yaowarat Road","Comida callejera","Comida callejera chino-tailandesa","Marisco a la parrilla, fideos, postres chinos","€€","No","A partir de las 18:00","22 mar (noche)","Es una calle entera de puestos: ir con hambre."],
+["Bangkok","Chinatown (Yaowarat)","Nai Mong Hoy Tod","Restaurante","Tortilla de ostras (Bib Gourmand Michelin)","Tortilla de ostras crujiente, arroz frito con cangrejo","€","No","Confirmar","22 mar","Phlap Phla Chai Rd."],
+["Bangkok","Chinatown (Yaowarat)","Khao Gaeng Jek Pui","Restaurante","Arroz con curry, se come en taburetes en la acera","Curry verde, curry de cerdo","€","No","Por la tarde; confirmar","22 mar (mediodía)","Mangkon Rd, junto al MRT Wat Mangkon."],
+["Bangkok","Chinatown (Yaowarat)","Hua Seng Hong","Restaurante","Cocina china","Pato asado, dim sum","€€","No","Confirmar","22 mar","En Yaowarat Road."],
+["Bangkok","Chinatown (Yaowarat)","Patonggo Cafe","Café","Patonggo (buñuelos chinos) para mojar; desde 1968","Patonggo con salsa de coco (la verde), char siu","€","No","Desde temprano; confirmar","22 mar (desayuno)","Confirmar la dirección exacta en Chinatown."],
+["Bangkok","Chinatown (Yaowarat)","Nai Ek Roll Noodles","Restaurante","Rollitos de fideo de arroz en caldo de pimienta; guía Michelin","Kuay jab, cerdo crujiente","€","No","Confirmar","22 mar",""],
+["Bangkok","Chinatown (Yaowarat)","Lim Lao Ngow Fishball Noodles","Restaurante","Fideos con bolas de pescado; guía Michelin","Fideos con bolas de pescado","€","No","Confirmar horario","22 mar",""],
+["Bangkok","Chinatown / Pom Prap","Ann Guay Tiew Kua Gai","Restaurante","Fideos anchos salteados con pollo","Kuay tiew khua kai","€","No","Tarde y noche; confirmar","22 mar","Hay otro local con el mismo plato (Kuaytiaw Khua Kai Suan Mali): elegir uno."],
+["Bangkok","ICONSIAM / Khlong San","Bokkia (Tha Din Daeng)","Pastelería","Postre bokkia; Bib Gourmand Michelin","Bokkia","€","No","Confirmar","22 mar (con ICONSIAM)","Pequeña casa familiar cerca de ICONSIAM."],
+["Bangkok","Talat Phlu (Thonburi)","Pracha Cafe","Café","Café de barrio","","€","No","Confirmar","","Para un paseo por Talat Phlu."],
+["Bangkok","Khao San Road","Gecko Bar","Café","Desayunos","Yogur","€","No","Confirmar","",""],
+["Bangkok","Sukhumvit (Asok) – fuera de la ruta","Paris Mikki","Pastelería","Pastelería francesa","Tarte Tatin, mille-feuille, cruasanes","€€","No","Todos los días 10:00–20:30","","Soi Sukhumvit 19."],
+["Bangkok","Sukhumvit (Asok) – fuera de la ruta","Ici","Pastelería","Postres con forma de animales","Profiteroles de los tres cerditos, soda de fresa con sorbete","€€","No","Mar–dom 10:00–18:00","","Sukhumvit Soi 27."],
+["Bangkok","Sukhumvit (Phrom Phong) – fuera de la ruta","Ghignoni","Heladería","Gelato italiano hecho cada día","Sorbete de limón, gelato de pistacho","€","No","Todos los días 7:00–18:30","","Sukhumvit Soi 33."],
+["Bangkok","Sukhumvit (Phrom Phong) – fuera de la ruta","Custard Nakamura","Pastelería","Pastelería japonesa","Croquetas de patata, sándwich de cerdo, pastel de fresa, bollos de crema","€€","No","Confirmar","","Zona Phrom Phong; confirmar dirección."],
+["Bangkok","Sukhumvit (Phrom Phong) – fuera de la ruta","Tiengna Viennoiserie","Pastelería","Bollería francesa","Cruasán, cruasán de nutella y plátano, dónuts","€€","No","Todos los días 7:30–17:00","","Soi Phrom Si (Sukhumvit 39)."],
+["Bangkok","Sukhumvit (Phrom Phong) – fuera de la ruta","Maison Eric Kayser","Pastelería","Panadería y pastelería francesa","Cruasán de almendra, danés de manzana y canela","€€","No","Todos los días 10:00–22:00","","Centro comercial EmQuartier."],
+["Bangkok","Sukhumvit (Thonglor) – fuera de la ruta","Patisserie Rosie","Pastelería","Pastelería en una pequeña casa-tienda","Cherry Ripe, tarta de queso vasca","€€","No","Mar–dom 10:30–19:00","","Thonglor Soi 10."],
+["Bangkok","Sukhumvit (Thonglor) – fuera de la ruta","Guess What","Heladería","Helados creativos con nombres en forma de adivinanza","Corgi Butts, chocolate blanco con fresa","€€","No","Confirmar","","Seenspace, Thonglor Soi 13."],
+["Bangkok","Sukhumvit (Ekkamai) – fuera de la ruta","Brassica","Panadería","Dónuts con sabores originales","Dónut de leche flan, kaya butter, burnt cheesecake","€€","No","Todos los días 10:00–18:00","","Ekkamai Soi 12."],
+["Bangkok","Sukhumvit (Ekkamai) – fuera de la ruta","Wattana Panich","Restaurante","Sopa de ternera de una olla que lleva más de 50 años al fuego","Sopa de ternera estofada con fideos","€","No","Confirmar","","Ekkamai; confirmar dirección."],
+["Bangkok","Sukhumvit (Ekkamai) – fuera de la ruta","Here Hai","Restaurante","Marisco","Tortilla, gambas","€€","No","Confirmar","","Suele haber cola."],
+["Bangkok","Afueras (oeste) – fuera de la ruta","James Boulangerie","Pastelería","Bollería francesa","Cruasán de chocolate negro, kouign-amann","€€","No","Mar–dom 10:00–17:00","","Muy lejos del centro."],
+["Bangkok","Por confirmar","Hong Kong Noodle","Restaurante","Cocina cantonesa","Pato, dim sum, cangrejo, fideos con gambas","€€","No","Confirmar","","Hay varios locales con ese nombre."],
+["Bangkok","Por confirmar","Yi Sheng Coffeeshop","Café","Cafetería china tradicional","Café chino","€","No","Confirmar","",""],
+["Bangkok","Por confirmar","Go Café","Café","Café clásico con leche condensada, en un antiguo taller","Café tailandés","€","No","Confirmar","",""],
+["Bangkok","Por confirmar","% Arabica","Café","Café con vistas","Café","€€","No","Confirmar","","Varias sucursales: confirmar cuál tiene las vistas."],
+["Bangkok","Por confirmar","Holey Artisan Bakery","Panadería","Panes artesanales","Paninis, pizza de molde, sándwiches","€€","No","Confirmar","","Varias sucursales."],
+["Bangkok","Por confirmar","Maison Jean Philippe","Pastelería","Pastelería francesa","","€€","No","Confirmar","",""],
+["Bangkok","Por confirmar","ISSAYA","Pastelería","Postres franceses con toques tailandeses","","€€","No","Confirmar","",""],
+["Bangkok","Por confirmar","Larna House","Pastelería","Pasteles de chocolate con cacao premium","","€€","No","Confirmar","",""],
+["Bangkok","Por confirmar","La Patisserie","Pastelería","Pastelería francesa","Brioche feuilletée","€€","No","Confirmar","","Podría ser 'La Patis', en EmQuartier."],
+["Bangkok","Por confirmar","Amantee The Bakery","Pastelería","Pastelería francesa","","€€","No","Confirmar","",""],
+["Bangkok","Por confirmar","Sae Phun","Restaurante","Pollo guisado y fideos con cortes de cerdo","Pollo guisado","€","No","Confirmar","","Platos de 70 a 140 THB."],
+["Bangkok","Por confirmar","PEEPS Thai Eatery","Restaurante","Tailandesa y occidental","Pad thai con tom yum kung, cerveza de mango, roti","€€","No","Confirmar","","Confirmar que sigue abierto."],
+["Bangkok","Por confirmar","Joke Ponchana by Mr. Lek","Restaurante","Cocina tailandesa","Massaman, pad thai de gambas, morning glory","€","No","Confirmar","",""],
+["Bangkok","Por confirmar","Wanjai Cafe House","Pastelería","Mango sticky rice","Mango sticky rice","€","No","Confirmar","",""],
+["Bangkok","Por confirmar","Samantao Heritage Coffee","Café","Café tailandés tradicional","Café tailandés","€","No","Confirmar","",""],
+["Bangkok","Por confirmar","Nibg Duck Noodle","Restaurante","Fideos de arroz con pato","Fideos de arroz con pato","€","No","Confirmar","","Confirmar nombre y ubicación."],
+["Bangkok","Por confirmar","Nueng Nom Nuan","Restaurante","Excelente y barato","","€","No","Confirmar","",""],
+["Bangkok","Por confirmar","Phed Market","Mercado","Desayuno","Carne picada con huevo","€","No","Por la mañana; confirmar","",""],
+["Bangkok","Por confirmar","Samorsorn","Heladería","Helado con crème brûlée","Crème brûlée con helado","€","No","Confirmar","","En vuestra lista: «excelente»."],
+["Bangkok","Por confirmar","Yolk","Pastelería","Tartas de huevo","Tarta de huevo","€","No","Confirmar","",""],
+["Bangkok","Por confirmar","Tyme Rooftop","Bar","Bar y restaurante en azotea con vistas","","€€","Recomendable","Confirmar","","Mejor al atardecer."],
+["Bangkok","Por confirmar","Ugai","Restaurante","","","","No","Confirmar","",""],
+["Siem Reap","Wat Damnak","Cuisine Wat Damnak","Restaurante","Cocina khmer de autor, menú degustación","Menú degustación","€€€","Sí","Solo cenas; confirmar día de cierre","","Confirmar que sigue abierto y reservar."],
+["Siem Reap","Wat Damnak","Sambo","Restaurante","Cocina khmer y tailandesa","Amok, massaman, zumos naturales","€","No","Todos los días 12:00–23:00","",""],
+["Siem Reap","Wat Damnak","Wild (Creative Bar & Eatery)","Restaurante","Rollitos de primavera creativos y cócteles","Dolce Vita, Mamma Mia, Greek","€","No","Confirmar","","Unos 3–3,5 USD por plato. En vuestra lista: 'espectacular'."],
+["Siem Reap","Centro, junto al río","Malis","Restaurante","Cocina khmer tradicional","Amok de pescado, lok lak","€€","Recomendable","Confirmar","",""],
+["Siem Reap","Bamboo Street","Spoons Café & Restaurant","Restaurante","Cocina khmer; empresa social que forma a jóvenes en hostelería","Confirmar carta","€€","Recomendable","Confirmar","",""],
+["Siem Reap","Por confirmar","Try Me","Restaurante","Cocina khmer","Amok de pescado, lok lak de ternera, ensalada de mango, zumo de lima y menta","€€","No","Confirmar","",""],
+["Siem Reap","Por confirmar","Khmer Taste Restaurant","Restaurante","Cocina khmer","","€","No","Confirmar","",""],
+["Siem Reap","Por confirmar","Robam","Restaurante","Cocina khmer con espectáculo","","€€","Recomendable","Confirmar la hora del espectáculo","","Reservar para tener sitio con vista al espectáculo."],
+["Siem Reap","Por confirmar","Angkor Hand Pulled Noodles & Dumplings","Restaurante","Fideos estirados a mano y dumplings","Fideos, dumplings","€","No","Confirmar","",""],
+["Phi Phi","Por confirmar","Tom Ya","Restaurante","Cocina tailandesa","","","No","Confirmar","8–10 mar",""],
+["Phi Phi","Por confirmar","Garlic 1992","Restaurante","Cocina tailandesa","","","No","Confirmar","8–10 mar",""],
+["Phi Phi","Por confirmar","Cosmic","Restaurante","Cocina occidental","","","No","Confirmar","8–10 mar",""],
+["Phi Phi","Por confirmar","Papaya","Restaurante","Comida india","","","No","Confirmar","8–10 mar",""],
+["Phi Phi","Por confirmar","Efe","Restaurante","Hamburguesas","","","No","Confirmar","8–10 mar",""],
+["Phi Phi","Por confirmar","Acqua","Restaurante","Marisco","","","No","Confirmar","8–10 mar",""],
+["Railay","Railay Bay","Taste of Railay","Restaurante","","","","No","Confirmar","10–12 mar",""],
+["Railay","Railay Bay","Three Houses Restaurant","Restaurante","","","","No","Confirmar","10–12 mar",""],
+["Krabi","Khao Thong (al norte de Ao Nang)","Kuan Nom Saow Restaurant and Viewpoint","Restaurante","Restaurante con mirador; se sube andando por un sendero","","","No","Confirmar","13 mar","Confirmar distancia desde Ao Nang."],
+["Chiang Mai","Ciudad vieja (cerca de Wat Phra Singh)","Huen Phen","Restaurante","Cocina del norte de Tailandia (Lanna)","Sai ua (salchicha del norte), gaeng hang lay, nam prik","€","No","Confirmar","14–17 mar",""],
+["Chiang Mai","Norte de la ciudad vieja (Sri Phum)","Khao Soi Khun Yai","Restaurante","Khao soi (sopa de curry con fideos, típica del norte)","Khao soi de pollo","€","No","Solo al mediodía; confirmar días","14–17 mar","Local sencillo; se acaba pronto."],
+["Chiang Mai","Nimman","Khao Soi Mae Sai","Restaurante","Khao soi; Bib Gourmand Michelin 2025","Khao soi","€","No","Mañana y mediodía; confirmar","16 mar","Nimman queda de camino a Wat Umong y Doi Suthep."],
+["Chiang Mai","Nimman","Ristr8to","Café","Café de especialidad; campeón mundial de latte art","Latte","€","No","Confirmar","16 mar","Nimmanhaemin Rd, cerca del Soi 3."],
+["Chiang Mai","Nimman","Roast8ry Lab","Café","Café de especialidad tostado por ellos","Café de filtro","€","No","El local Flagship abre 8:00–17:00","16 mar","Nimmanhaemin Soi 17."],
+["Chiang Mai","Suthep (junto a Wat Umong)","Baan Kang Wat","Restaurante","Khao soi en la aldea de artistas","Khao soi","€","No","Confirmar","16 mar","Ya está en la ruta del día 16."],
+["Chiang Mai","Puerta Chang Phueak (norte de la ciudad vieja)","Suki Chang Phueak","Restaurante","Suki tailandés (fideos salteados o en sopa)","Suki seco o en sopa","€","No","Confirmar","17 mar (cerca de Wat Lok Moli)","Junto a la puerta norte."],
+["Chiang Mai","Ciudad vieja","Akha Ama Coffee","Café","Café de especialidad de una comunidad akha del norte","Café de filtro, café para llevar","€","No","Confirmar","14–17 mar","Uno de sus locales está cerca de Wat Phra Singh. Buen sitio para comprar café."],
+["Chiang Mai","Por confirmar","Graph Coffee","Café","Café de especialidad con bebidas de autor","Bebidas de autor","€","No","Confirmar","14–17 mar","El original está en la ciudad vieja."],
+["Chiang Mai","Por confirmar","Garden to Table","Restaurante","Khao soi","Khao soi","€","No","Confirmar","14–17 mar",""],
+["Chiang Mai","Por confirmar","Yook Samai","Restaurante","Khao soi; se puede repetir","Khao soi","€","No","Confirmar","14–17 mar",""],
+["Chiang Mai","Por confirmar","Nun's Restaurant","Restaurante","Cocina del norte; en vuestra lista, el mejor del norte","","€","No","Confirmar","14–17 mar","Muy barato."],
+["Chiang Mai","Por confirmar","B Siam","Restaurante","Cocina tailandesa; excelente y muy barato","","€","No","Confirmar","14–17 mar",""],
+["Chiang Mai","Por confirmar","Khao Soi Mae Pha Sri","Restaurante","Khao soi","Khao soi","€","No","Confirmar","14–17 mar","En vuestra lista: «amazing»."],
+["Chiang Mai","Por confirmar","Tai Thun Baan","Café","Desayunos en un sitio acogedor","Desayuno","€","No","Confirmar","14–17 mar (desayuno)",""],
+["Chiang Mai","Por confirmar","Chom Cafe and Restaurant","Café","Café-restaurante en un jardín tropical con cascada","","€€","No","Confirmar","14–17 mar","No está en la ciudad vieja: ir en Grab."],
+["Chiang Mai","Por confirmar","Fern Forest Cafe","Café","Café en un jardín lleno de helechos","Tartas, café","€€","No","Confirmar","14–17 mar",""],
+["Chiang Mai","Por confirmar","Adirak Pizza","Restaurante","Pizza","Pizza","€€","No","Confirmar","14–17 mar","En vuestra lista: «excelente»."],
+["Chiang Mai","Por confirmar","Salt and Fire Rooftop Bar","Bar","Bar en azotea","","€€","No","Confirmar","15 mar",""],
+["Chiang Mai","Wang Sing Kham (al este del río Ping)","Wang Sing Kham braised duck","Restaurante","Pato estofado","Fideos con pato","€","No","Confirmar","",""],
+["Chiang Mai","San Phi Suea (afueras, al norte)","Laab Ton Yang","Restaurante","Cocina del norte","Gaeng hang lay, laab, arroz glutinoso","€","No","Confirmar","","Está a las afueras: ir en Grab."],
+["Chiang Mai","Por confirmar","Sanpakoi Kanomjeen","Restaurante","Khanom jeen (fideos de arroz con curry)","Curry verde","€","No","Confirmar","","Junto al mercado de San Pa Koi: confirmar."],
+["Chiang Mai","Charoen Prathet Soi 1","Sapa coffee 786","Restaurante","Comida musulmana","Roti y curry","€","No","Confirmar","","Barrio musulmán junto al Night Bazaar."],
+["Chiang Mai","Por confirmar","Joya Thai-China","Restaurante","Cocina thai-china recomendada por Michelin","","€€","No","Confirmar","",""],
+["Chiang Mai","Por confirmar","Salapao Wikunoanich","Panadería","Baos gigantes (salapao)","Baos","€","No","Confirmar","",""],
+["Chiang Mai","Por confirmar","Wan Dee Dessert Cafe","Pastelería","Helado y arroz con mango","Helado, mango sticky rice","€","No","Confirmar","",""],
+["Chiang Mai","Por confirmar","Lot","Café","Café de especialidad","","€","No","Confirmar","",""],
+["Chiang Mai","Chang Khlan","Malee","Pastelería","Pastelería y café de especialidad","","€€","No","Confirmar","",""],
+["Chiang Mai","One Nimman / MAYA","Saruda","Pastelería","Pastelería","","€€","No","Confirmar","",""],
+["Chiang Mai","Suthep","Brewfact","Panadería","Panadería y pastelería","","€€","No","Confirmar","",""],
+["Chiang Rai","Junto al río Kok","Chivit Thamma Da","Café","Café y restaurante en una casa antigua junto al río","","€€","No","Confirmar","17–19 mar",""],
+["Chiang Rai","Por confirmar","Mandala Cacao","Chocolatería","Tienda con todo de cacao","Chocolate, bebidas de cacao","€€","No","Confirmar","17–19 mar",""],
+["Chiang Rai","Por confirmar","Khao Soi Mae Sai","Restaurante","Khao soi","Khao soi","€","No","Confirmar","17–19 mar","Confirmar que hay uno en Chiang Rai."],
+["Chiang Rai","Por confirmar","Grazie Thai Local Food","Restaurante","Comida local","","€","No","Confirmar","17–19 mar",""],
+["Chiang Rai","Por confirmar","Pad Thai 5 Road","Restaurante","Pad thai excelente por unos 1,20 €","Pad thai","€","No","Confirmar","17–19 mar",""],
+["Chiang Rai","Por confirmar","Neng Roasted Pork","Restaurante","Cerdo asado en horno de barro","Cerdo asado","€","No","Confirmar","17–19 mar",""],
+["Chiang Rai","Por confirmar","Cherng Doi","Restaurante","Pollo asado","Pollo asado","€","No","Confirmar","17–19 mar",""],
+["Chiang Rai","Por confirmar","Bami Jae Hua","Restaurante","Gyozas de queso","Gyozas de queso","€","No","Confirmar","17–19 mar","En vuestra lista: «increíbles»."],
+["Chiang Rai","Por confirmar","Aoyjai Kitchen","Restaurante","Comida local","","€","No","Confirmar","17–19 mar",""]]
+};
+
+const PEND0=[["Categoría","Tarea","Cuándo","Dónde / cómo","Hecho","Notas"],
+["Documentos","Pasaportes (italiano y argentino) válidos 6 meses más allá del viaje","Ya","","FALSE","Camboya exige 6 meses de validez desde la entrada. Que valgan al menos hasta septiembre de 2027."],
+["Documentos","Tailandia: entrada sin visado","","No hay que tramitar nada","FALSE","Italia: 30 días. Argentina: 90 días (acuerdo bilateral). La estancia seguida más larga es del 6 al 23 de marzo (17 días). Llevar billete de salida y reservas de hotel; pueden pedir fondos (20.000 THB por persona)."],
+["Documentos","Tailandia: Digital Arrival Card (TDAC) para la llegada del 28 de febrero, los dos","25–27 feb","tdac.immigration.go.th (gratis)","FALSE","Se rellena en los 3 días anteriores a la llegada. Hay que hacer una por cada entrada en el país."],
+["Documentos","Tailandia: TDAC para la vuelta de Siem Reap el 6 de marzo, los dos","3–6 mar","tdac.immigration.go.th (gratis)","FALSE","Es una nueva entrada en Tailandia: hace falta otra TDAC."],
+["Documentos","Camboya: e-visa de turista, los dos","1–15 feb","evisa.gov.kh (30 USD)","FALSE","Tarda unos 3 días hábiles y hay que usarlo en los 3 meses siguientes a su emisión. Llevarlo impreso y en el móvil. Alternativa: visado a la llegada, con cola."],
+["Documentos","Camboya: e-Arrival Card, los dos","24 feb–2 mar","Formulario oficial e-Arrival de Camboya (gratis)","FALSE","Obligatoria para todos, también con visado. Se rellena en los 7 días antes de llegar."],
+["Documentos","Seguro de viaje con cobertura médica","Ya","","TRUE","Que cubra Tailandia y Camboya, actividades acuáticas (snorkel, kayak) y cancelaciones."],
+["Documentos","Copias de pasaportes, visados, seguro y billetes","Antes de salir","En papel y en el móvil o la nube","FALSE",""],
+["Salud","Cita en un Centro de Vacunación Internacional, los dos","Pedirla en diciembre","Sanidad Exterior (cita previa)","FALSE","Ir 4–8 semanas antes del viaje. Desde España no hay vacunas obligatorias. Suelen recomendar hepatitis A, fiebre tifoidea y tétanos; según el caso, hepatitis B, rabia o encefalitis japonesa. Preguntar también por la malaria (riesgo bajo en zonas turísticas)."],
+["Salud","Fiebre amarilla (marido)","Antes de salir","","FALSE","Tailandia pide el certificado a quien llega desde Argentina o ha pasado por allí: depende del viaje, no de la nacionalidad. Saliendo de Barcelona no hace falta, pero llevar prueba de residencia en España (TIE) y la cartilla de vacunación internacional si la tiene."],
+["Salud","Repelente de mosquitos, protector solar y botiquín","Antes de salir","","FALSE","Hay dengue en toda la región: repelente con DEET."],
+["Dinero","Tarjeta sin comisión en divisa y efectivo","Antes de salir","","FALSE","En Camboya se usa el dólar: llevar USD en billetes nuevos y pequeños. En Tailandia los cajeros cobran una comisión fija por retirada a tarjetas extranjeras."]];
+
+const CITIES=[
+ {id:"bkk",n:"Bangkok",pais:"Tailandia",img:"bangkok",m:["Bangkok"],r:["Bangkok"],g:[13.745,100.51],lema:"Templos junto al río, mercados y comida callejera"},
+ {id:"sr",n:"Siem Reap",pais:"Camboya",img:"angkor-wat",m:["Siem Reap"],r:["Siem Reap"],g:[13.42,103.88],lema:"Los templos de Angkor"},
+ {id:"pp",n:"Phi Phi",pais:"Tailandia",img:"phi-phi-islands",img2:"ko-phi-phi-don",m:["Phi Phi"],r:["Phi Phi"],g:[7.73,98.77],lema:"Acantilados, lagunas y Maya Bay"},
+ {id:"kr",n:"Railay y Ao Nang",pais:"Tailandia",img:"railay-beach",m:["Railay","Ao Nang"],r:["Railay","Ao Nang","Krabi"],g:[8.02,98.82],lema:"Playas entre paredes de roca caliza"},
+ {id:"cm",n:"Chiang Mai",pais:"Tailandia",img:"wat-phra-that-doi-suthep",img2:"chiang-mai",m:["Chiang Mai"],r:["Chiang Mai"],g:[18.79,98.99],lema:"Templos lanna, mercados y artesanía"},
+ {id:"cr",n:"Chiang Rai",pais:"Tailandia",img:"wat-rong-khun",m:["Chiang Rai"],r:["Chiang Rai"],g:[19.9,99.8],lema:"El Templo Blanco, el Azul y el té del norte"}];
+
+/* Lugares: c ciudad, z zona, k días (mes*100+día), h historia y curiosidades, s qué saber */
+const SIGHTS=[
+ {id:"wat-pho",c:"bkk",z:"Ciudad vieja (Rattanakosin)",n:"Wat Pho",img:"wat-pho",g:[13.7465,100.4927],k:[128],a:["Wat Pho","Buda reclinado"],h:"El templo más antiguo de Bangkok, anterior a la propia capital; Rama I lo reconstruyó a finales del siglo XVIII. Guarda el Buda reclinado de 46 m de largo y 15 m de alto, con las plantas de los pies decoradas en nácar con 108 símbolos. Se considera la cuna del masaje tradicional tailandés: la escuela sigue dentro del recinto.",s:"Entrada de unos 300 THB (confirmar). Hombros y rodillas cubiertos; descalzos en las salas. Al lado está el muelle de Tha Tien para cruzar a Wat Arun."},
+ {id:"museum-siam",c:"bkk",z:"Ciudad vieja (Rattanakosin)",n:"Museum Siam",img:"museum-siam",g:[13.7441,100.4941],k:[128],a:["Museum Siam"],h:"Museo interactivo sobre qué significa «ser tailandés», instalado en el antiguo edificio del Ministerio de Comercio, de principios del siglo XX.",s:"Abre de 10:00 a 18:00 y cierra los lunes. De 1,5 a 2 h, con aire acondicionado. MRT Sanam Chai."},
+ {id:"wat-arun",c:"bkk",z:"Thonburi (orilla oeste)",n:"Wat Arun",img:"wat-arun",g:[13.7437,100.4888],k:[128],a:["Wat Arun"],h:"El Templo del Amanecer. Tras la caída de Ayutthaya en 1767, el rey Taksin instaló su capital en Thonburi y este templo llegó a guardar el Buda Esmeralda. Su prang central, de estilo jemer y unos 70 m, está cubierto de porcelana china rota que los barcos traían como lastre.",s:"Entrada de unos 200 THB (confirmar). Se cruza en barco desde Tha Tien (unos minutos). La mejor foto es al atardecer desde la orilla de enfrente."},
+ {id:"grand-palace",c:"bkk",z:"Ciudad vieja (Rattanakosin)",n:"Gran Palacio y Wat Phra Kaew",img:"wat-phra-kaew",img2:"grand-palace",g:[13.7500,100.4913],k:[201],a:["Gran Palacio","Buda Esmeralda","Wat Phra Kaew"],h:"Residencia oficial de los reyes de Siam desde 1782. Dentro está Wat Phra Kaew con el Buda Esmeralda: mide solo 66 cm y está tallado en una sola pieza de piedra verde. El rey en persona le cambia el manto tres veces al año, una por estación.",s:"Abre a las 8:30. Entrada de 500 THB (confirmar). Código de vestimenta estricto: pantalón o falda largos y hombros cubiertos. Desconfiad de quien diga en la calle que hoy está cerrado: es un timo conocido."},
+ {id:"sanam-luang",c:"bkk",z:"Ciudad vieja (Rattanakosin)",n:"Sanam Luang",img:"sanam-luang",g:[13.7550,100.4931],k:[201],a:["Sanam Luang"],h:"La gran explanada real frente al palacio. Aquí se celebran las cremaciones reales y la ceremonia anual del Arado Real, que marca el inicio de la siembra del arroz.",s:"Paseo corto al salir del palacio; poca sombra."},
+ {id:"baan-silapin",c:"bkk",z:"Thonburi (orilla oeste)",n:"Baan Silapin (Artist House)",img:"khlong-bang-luang",g:[13.7358,100.4615],k:[201],a:["Baan Silapin"],h:"Una casa de madera centenaria junto al canal Bang Luang, convertida en espacio de artistas. Mantiene vivo el hun lakhon lek, el teatro de títeres tradicional tailandés, en el que tres titiriteros mueven cada figura.",s:"Títeres a las 14:00 todos los días menos los miércoles. Gratis, con donativo. Llegar un poco antes."},
+ {id:"wat-paknam",c:"bkk",z:"Thonburi (orilla oeste)",n:"Gran Buda de Wat Paknam",img:"wat-paknam-bhasicharoen",g:[13.7216,100.4706],k:[201],a:["Wat Paknam","Gran Buda"],h:"Templo del siglo XVII famoso por su escuela de meditación. El Buda sentado de bronce, de unos 69 m, se terminó en 2021 y domina el barrio. Dentro de la gran chedi blanca, la última planta tiene una cúpula pintada con el universo budista y una stupa de cristal verde.",s:"La mejor foto del Buda es desde fuera: terraza de Masonia Tree Coffee Cafe o desde 838 Soi Thoet Thai 26."},
+ {id:"wat-saket",c:"bkk",z:"Ciudad vieja (Rattanakosin)",n:"Monte Dorado (Wat Saket)",img:"wat-saket",g:[13.7538,100.5066],k:[201],a:["Monte Dorado","Wat Saket"],h:"Rama III quiso levantar aquí una gran chedi, pero el terreno blando la hizo hundirse y quedó un montículo de escombros que la selva cubrió. Sus sucesores lo convirtieron en colina y la coronaron con una chedi dorada que guarda una reliquia de Buda.",s:"Unos 340 escalones a la sombra. Entrada de unos 100 THB (confirmar). Las vistas de 360° son mejores al atardecer."},
+ {id:"khao-san",c:"bkk",z:"Ciudad vieja (Rattanakosin)",n:"Khao San Road",img:"khaosan-road",g:[13.7589,100.4974],k:[128],a:["Khao San"],h:"«Khao san» significa arroz descascarillado: fue un mercado de arroz. Desde los años 80 es el punto de encuentro de los mochileros de medio mundo.",s:"Se anima a partir de las 19:00. Al lado, Phra Athit y el mercado Talat Yot son más locales."},
+ {id:"ayutthaya",c:"bkk",z:"Ayutthaya (excursión del día 7)",n:"Ayutthaya",img:"ayutthaya-city",g:[14.3555,100.5600],k:[207],a:["Ayutthaya"],h:"Capital del reino de Siam de 1351 a 1767, cuando el ejército birmano la arrasó. Llegó a tener más de un millón de habitantes y comerciaba con europeos, chinos y japoneses. Sus ruinas son Patrimonio de la Humanidad desde 1991.",s:"A unos 80 km al norte de Bangkok. Cada templo cobra su entrada (unos 50 THB): comprobad si el tour las incluye."},
+ {id:"wat-yai",c:"bkk",z:"Ayutthaya (excursión del día 7)",n:"Wat Yai Chai Mongkhon",img:"wat-yai-chai-mongkhon",g:[14.3455,100.5926],k:[207],a:["Wat Yai Chaya Mongkol","Wat Yai Chai Mongkhon"],h:"Fundado en el siglo XIV. Su gran chedi la mandó levantar el rey Naresuan para celebrar su victoria de 1592 sobre el príncipe heredero birmano, en un duelo a lomos de elefante. Lo rodean filas de Budas con túnica azafrán.",s:"Fuera del centro histórico: suele ser la primera parada."},
+ {id:"wat-mahathat",c:"bkk",z:"Ayutthaya (excursión del día 7)",n:"Wat Maha That",img:"wat-mahathat-ayutthaya",g:[14.3570,100.5675],k:[207],a:["Wat Maha That"],h:"Uno de los templos más importantes de la antigua capital, sede del patriarca supremo. Su imagen más famosa es una cabeza de Buda de arenisca atrapada entre las raíces de una higuera: se cree que cayó durante el saqueo de 1767 y el árbol creció a su alrededor.",s:"Para la foto con la cabeza hay que agacharse: no está bien visto quedar por encima de ella."},
+ {id:"wat-ratchaburana",c:"bkk",z:"Ayutthaya (excursión del día 7)",n:"Wat Ratchaburana",img:"wat-ratchaburana-ayutthaya",g:[14.3589,100.5677],k:[207],a:["Wat Ratchaburana"],h:"Lo fundó en 1424 el rey Borommarachathirat II en el lugar donde se incineró a sus dos hermanos mayores, que se mataron entre sí en un duelo a elefante por el trono. En 1957 unos saqueadores encontraron en su cripta un tesoro de objetos de oro, hoy en el museo Chao Sam Phraya.",s:"Se puede bajar a la cripta, con restos de pinturas murales."},
+ {id:"mongkhon-bophit",c:"bkk",z:"Ayutthaya (excursión del día 7)",n:"Viharn Phra Mongkhon Bophit",img:"wihan-phra-mongkhon-bophit",g:[14.3550,100.5578],k:[207],a:["Mongkol Bophit","Mongkhon Bophit"],h:"Guarda uno de los mayores Budas de bronce de Tailandia, de unos 12,5 m, del siglo XV. El edificio actual se reconstruyó en 1956 tras siglos en ruinas.",s:"Entrada gratuita. Junto a Wat Phra Si Sanphet."},
+ {id:"wat-lokaya",c:"bkk",z:"Ayutthaya (excursión del día 7)",n:"Wat Lokayasutharam",img:"wat-lokayasutharam",g:[14.3556,100.5525],k:[207],a:["Lokayasutharam"],h:"Un Buda reclinado de ladrillo y estuco de 42 m al aire libre, entre las ruinas del antiguo templo. Los fieles le ponen una túnica azafrán.",s:"Sin entrada y sin sombra: mejor a primera hora o al final de la tarde."},
+ {id:"si-sanphet",c:"bkk",z:"Ayutthaya (excursión del día 7)",n:"Wat Phra Si Sanphet",img:"wat-phra-si-sanphet",g:[14.3559,100.5583],k:[207],a:["Phra Si Sanphet"],h:"El templo real, dentro del antiguo palacio. Sus tres chedis guardan las cenizas de reyes de Ayutthaya. Tenía un Buda de pie de 16 m cubierto de unos 340 kg de oro, que los birmanos fundieron en 1767.",s:"Las tres chedis alineadas son la foto clásica de Ayutthaya."},
+ {id:"chatuchak",c:"bkk",z:"Norte (Chatuchak)",n:"Mercado de Chatuchak",img:"chatuchak-weekend-market",g:[13.7999,100.5503],k:[221],a:["Chatuchak"],h:"Uno de los mercados más grandes del mundo, con más de 15.000 puestos organizados en secciones: ropa, artesanía, plantas, antigüedades, comida.",s:"Solo sábados y domingos. Ir pronto por el calor. Guardad la foto del mapa: es fácil perderse."},
+ {id:"jim-thompson",c:"bkk",z:"Siam",n:"Casa de Jim Thompson",img:"jim-thompson-house",g:[13.7493,100.5282],k:[221],a:["Jim Thompson"],h:"Jim Thompson, arquitecto estadounidense y exagente de inteligencia, relanzó la industria de la seda tailandesa tras la Segunda Guerra Mundial. Unió seis casas tradicionales de teca, algunas traídas de Ayutthaya. En 1967 salió a pasear por las Cameron Highlands de Malasia y nunca se le volvió a ver.",s:"Visita guiada por grupos (unos 35 min). BTS National Stadium."},
+ {id:"bacc",c:"bkk",z:"Siam",n:"BACC (Centro de Arte y Cultura)",img:"bangkok-art-and-culture-centre",g:[13.7467,100.5300],k:[221],a:["BACC"],h:"Centro de arte contemporáneo con una rampa en espiral que recuerda al Guggenheim de Nueva York. Exposiciones de artistas tailandeses y del sudeste asiático.",s:"Gratis. Cierra los lunes. Frente a MBK."},
+ {id:"mbk",c:"bkk",z:"Siam",n:"MBK y Siam Square",img:"mbk-center",g:[13.7446,100.5300],k:[221],a:["MBK","Siam Square","Siam Paragon"],h:"MBK es el centro comercial de regateo clásico de Bangkok, con unos 2.000 locales. Al lado, Siam Square y Siam Paragon son el Bangkok moderno.",s:"Souvenirs y réplicas de ropa en la 3.ª planta de MBK."},
+ {id:"patpong",c:"bkk",z:"Silom y Bang Rak",n:"Mercado nocturno de Patpong",img:"patpong",g:[13.7290,100.5330],k:[221],a:["Patpong"],h:"La familia Patpongpanich compró estos terrenos tras la Segunda Guerra Mundial. En los 60 y 70 se llenaron de bares para soldados estadounidenses; hoy el mercado nocturno ocupa la calle cada noche.",s:"Regatear. BTS Sala Daeng."},
+ {id:"talat-noi",c:"bkk",z:"Chinatown y Talat Noi",n:"Talat Noi",img:"talat-noi",g:[13.7330,100.5136],k:[222],a:["Talat Noi"],h:"Uno de los barrios más antiguos de la ciudad, donde se asentaron comerciantes chinos y portugueses en el siglo XVIII. Talleres de piezas de motor, santuarios chinos como Rong Kuak, la mansión So Heng Tai, de unos 200 años, y mucho arte urbano.",s:"Mejor a primera hora. Se recorre a pie en una o dos horas."},
+ {id:"wat-traimit",c:"bkk",z:"Chinatown y Talat Noi",n:"Wat Traimit (Buda de oro)",img:"wat-traimit",g:[13.7378,100.5136],k:[222],a:["Wat Traimit","Buda de oro"],h:"Guarda un Buda de oro macizo de unas 5,5 toneladas. Durante siglos estuvo cubierto de estuco, quizá para esconderlo de los birmanos, y nadie sabía lo que era: en 1955 se cayó mientras lo trasladaban, se agrietó el yeso y apareció el oro.",s:"Confirmar el horario del museo del templo. A pie desde Talat Noi."},
+ {id:"yaowarat",c:"bkk",z:"Chinatown y Talat Noi",n:"Yaowarat (Chinatown)",img:"yaowarat-road",g:[13.7398,100.5099],k:[222],a:["Yaowarat","Chinatown"],h:"La comunidad china se instaló aquí en 1782, cuando Rama I la trasladó para construir el Gran Palacio. Rama V abrió la calle Yaowarat en 1891; dicen que su trazado curvo recuerda el cuerpo de un dragón.",s:"Se anima a partir de las 18:00. Ir con hambre."},
+ {id:"iconsiam",c:"bkk",z:"Chinatown y Talat Noi",n:"ICONSIAM",img:"iconsiam",g:[13.7267,100.5105],k:[222],a:["ICONSIAM"],h:"Centro comercial gigante junto al río, inaugurado en 2018. En la planta baja, SookSiam recrea un mercado flotante con comida de todas las regiones.",s:"Barco gratuito desde el muelle de Saphan Taksin."},
+ {id:"maeklong",c:"bkk",z:"Afueras (excursión del día 20)",n:"Mercado del tren de Maeklong",img:"maeklong-railway-market",g:[13.4074,99.9998],k:[220],a:["Maeklong"],h:"Los puestos están montados sobre las vías. Varias veces al día pasa el tren y los vendedores recogen toldos y cajas en segundos; por eso lo llaman «el mercado de los paraguas que se cierran».",s:"Confirmar con el tour la hora del tren para estar allí cuando pase."},
+ {id:"damnoen",c:"bkk",z:"Afueras (excursión del día 20)",n:"Mercado flotante de Damnoen Saduak",img:"damnoen-saduak-floating-market",img2:"damnoen-saduak-district",g:[13.5196,99.9573],k:[220],a:["Damnoen Saduak"],h:"El canal se excavó en el siglo XIX, en tiempos de Rama IV, para unir los ríos Mae Klong y Tha Chin. Hoy el mercado es muy turístico, pero las barcas cargadas de fruta siguen siendo una imagen única.",s:"Pactar antes el precio de la barca. Llegar temprano."},
+ {id:"benjakitti",c:"bkk",z:"Sukhumvit",n:"Parque Benjakitti",img:"benchakitti-park",g:[13.7294,100.5586],k:[220],a:["Benjakitti"],h:"Una antigua fábrica de tabaco convertida en un parque-humedal con una pasarela elevada entre los árboles, con los rascacielos de fondo.",s:"Gratis. Mejor hacia las 17:00. MRT Queen Sirikit National Convention Centre."},
+ {id:"chao-phraya",c:"bkk",z:"Río Chao Phraya",n:"Crucero por el Chao Phraya",img:"chao-phraya-river",g:[13.7230,100.5135],k:[220],a:["Chao Phraya"],h:"El «río de los reyes» atraviesa Bangkok y fue su avenida principal hasta el siglo XX. De noche se ven iluminados Wat Arun, el Gran Palacio y los puentes.",s:"Reservar el crucero con cena con antelación."},
+ {id:"angkor-wat",c:"sr",z:"Angkor: circuito pequeño",n:"Angkor Wat",img:"angkor-wat",g:[13.4125,103.8670],k:[203],a:["Angkor Wat"],h:"Lo construyó Suryavarman II a principios del siglo XII, dedicado al dios Vishnu; más tarde pasó a ser budista. Es el mayor monumento religioso del mundo. Mira al oeste, la dirección asociada a la muerte, lo que hace pensar que fue también su mausoleo. Sus galerías tienen casi 800 m de bajorrelieves, entre ellos el famoso «batido del mar de leche».",s:"Para el amanecer, poneos a la izquierda del estanque norte para ver el reflejo. Para subir a la torre central (Bakan), hombros y rodillas cubiertos."},
+ {id:"bayon",c:"sr",z:"Angkor Thom",n:"Bayon",img:"bayon",g:[13.4412,103.8590],k:[203],a:["Bayon"],h:"El templo-estado de Jayavarman VII, a finales del siglo XII, en el centro exacto de Angkor Thom. Sus torres tienen más de 200 rostros sonrientes: no se sabe si representan al bodhisattva Avalokiteshvara o al propio rey. Los relieves muestran la vida cotidiana y la batalla naval contra los cham.",s:"La luz lateral de la mañana marca mejor los rostros."},
+ {id:"baphuon",c:"sr",z:"Angkor Thom",n:"Baphuon",img:"baphuon",g:[13.4436,103.8558],k:[203],a:["Baphuon"],h:"Templo-montaña del siglo XI. Los arqueólogos franceses lo desmontaron piedra a piedra en los años 60 para restaurarlo, pero la guerra destruyó los registros y quedaron 300.000 piezas sin plano: lo llamaron el mayor puzle del mundo. Se terminó de rearmar en 2011.",s:"En su lado oeste se distingue un enorme Buda reclinado hecho con las piedras del muro."},
+ {id:"terrazas",c:"sr",z:"Angkor Thom",n:"Terraza de los Elefantes y del Rey Leproso",img:"terrace-of-the-elephants",g:[13.4467,103.8580],k:[203],a:["terrazas","Terraza de los Elefantes"],h:"Una tribuna de unos 350 m desde la que el rey presidía desfiles y ceremonias, decorada con elefantes y garudas a tamaño casi real. Al lado, la Terraza del Rey Leproso debe su nombre a una estatua cubierta de líquenes.",s:"Se recorren a pie desde el Bayon y el Baphuon."},
+ {id:"ta-prohm",c:"sr",z:"Angkor: circuito pequeño",n:"Ta Prohm",img:"ta-prohm",g:[13.4350,103.8892],k:[203],a:["Ta Prohm"],h:"Monasterio que Jayavarman VII dedicó a su madre en 1186. Se dejó a propósito como lo encontraron los exploradores, con ceibas e higueras estranguladoras abrazando las piedras. Salió en la película Tomb Raider.",s:"Mucha gente a media mañana: por la tarde o a primera hora está más tranquilo."},
+ {id:"pre-rup",c:"sr",z:"Angkor: circuito grande",n:"Pre Rup",img:"pre-rup",g:[13.4355,103.9210],k:[202],a:["Pre Rup"],h:"Templo-montaña de ladrillo y laterita del año 961. Su nombre significa «girar el cuerpo», por un rito funerario: se cree que aquí se hacían cremaciones.",s:"Uno de los mejores atardeceres de Angkor, con vistas sobre la selva."},
+ {id:"banteay-srei",c:"sr",z:"Templos lejanos",n:"Banteay Srei",img:"banteay-srei",g:[13.5989,103.9628],k:[204],a:["Banteay Srei"],h:"«La ciudadela de las mujeres», consagrada en 967. No lo mandó construir un rey sino un brahmán de la corte. Es pequeño y de arenisca rosa, con las tallas más finas de todo Angkor.",s:"A unos 35 km del centro: mejor en coche con aire acondicionado."},
+ {id:"banteay-samre",c:"sr",z:"Angkor: circuito grande",n:"Banteay Samré",img:"banteay-samre",g:[13.4422,103.9592],k:[204],a:["Banteay Samré"],h:"Templo del siglo XII, del mismo estilo que Angkor Wat y muy bien restaurado. Suele estar tranquilo.",s:"Encaja de camino a o desde Banteay Srei."},
+ {id:"preah-khan",c:"sr",z:"Angkor: circuito grande",n:"Preah Khan",img:"preah-khan",g:[13.4622,103.8715],k:[204],a:["Preah Khan"],h:"Jayavarman VII lo dedicó a su padre en 1191. Fue una ciudad-monasterio con más de mil maestros. Tiene un curioso edificio de dos plantas con columnas redondas, único en Angkor.",s:"Largo pasillo central con árboles sobre los muros: muy fotogénico."},
+ {id:"neak-pean",c:"sr",z:"Angkor: circuito grande",n:"Neak Pean",img:"neak-pean",g:[13.4631,103.8944],k:[204],a:["Neak Pean"],h:"«Las serpientes enroscadas»: una isla con un santuario en medio de un estanque, unido a otros cuatro que representan los elementos. Se creía que sus aguas curaban.",s:"Se llega por una pasarela sobre el agua."},
+ {id:"ta-som",c:"sr",z:"Angkor: circuito grande",n:"Ta Som",img:"ta-som",g:[13.4644,103.9128],k:[204],a:["Ta Som"],h:"Pequeño templo de Jayavarman VII. Su puerta este está completamente abrazada por una higuera.",s:"La foto de la puerta con el árbol está en la salida este."},
+ {id:"koh-ker",c:"sr",z:"Templos lejanos",n:"Koh Ker (Prasat Thom)",img:"koh-ker",g:[13.7750,104.5472],k:[205],a:["Koh Ker","Prasat Thom"],h:"Fue la capital del imperio jemer de 928 a 944, con Jayavarman IV. Su templo principal, Prasat Thom, es una pirámide escalonada de siete niveles y unos 36 m que recuerda a las mayas. Patrimonio de la Humanidad desde 2023.",s:"Entrada aparte (unos 10–15 USD). A unas 2 h de Siem Reap."},
+ {id:"beng-mealea",c:"sr",z:"Templos lejanos",n:"Beng Mealea",img:"beng-mealea",g:[13.4764,104.2383],k:[205],a:["Beng Mealea"],h:"Templo del siglo XII, del estilo de Angkor Wat, que se ha dejado casi sin restaurar: bloques derrumbados y selva por todas partes. Se recorre por pasarelas de madera.",s:"No entra en el pase de Angkor (unos 5 USD)."},
+ {id:"museo-angkor",c:"sr",z:"Ciudad",n:"Museo Nacional de Angkor",img:"angkor-national-museum",g:[13.3666,103.8599],k:[206],a:["Museo Nacional de Angkor"],h:"Explica la historia del imperio jemer y de sus templos. La sala de los mil Budas es lo más impresionante.",s:"Unas 2 h. Buena opción para el calor del mediodía."},
+ {id:"artisans",c:"sr",z:"Ciudad",n:"Artisans Angkor",img:null,g:[13.3549,103.8521],k:[206],a:["Artisans Angkor"],h:"Empresa social que forma a jóvenes de zonas rurales en talla de piedra y madera, laca y seda. Se ven los talleres por dentro.",s:"Visita gratuita. Tienda con precios fijos."},
+ {id:"phare",c:"sr",z:"Ciudad",n:"Phare, el circo camboyano",img:"phare-ponleu-selpak",g:[13.3497,103.8497],k:[205],a:["Phare Circus"],h:"Nació de Phare Ponleu Selpak, una escuela de arte fundada en 1994 en Battambang por jóvenes que habían crecido en campos de refugiados. Sus artistas cuentan historias camboyanas con acrobacia, teatro y música.",s:"Función hacia las 20:00. Reservar pronto (sección A, unos 38 USD)."},
+ {id:"phi-phi-view",c:"pp",z:"Ko Phi Phi Don",n:"Mirador de Phi Phi",img:"ko-phi-phi-don",g:[7.7411,98.7783],k:[208],a:["Viewpoint","mirador de Phi Phi"],h:"Desde arriba se ven las dos bahías, Ton Sai y Loh Dalum, unidas por la franja de arena donde está el pueblo. En 2004 el tsunami entró por las dos a la vez; hay carteles de rutas de evacuación por toda la isla.",s:"Unos 30 min de subida con escaleras. Entrada pequeña en efectivo."},
+ {id:"loh-dalum",c:"pp",z:"Ko Phi Phi Don",n:"Loh Dalum",img:null,g:[7.7425,98.7716],k:[208],a:["Loh Dalum"],h:"La bahía de aguas poco profundas del lado norte del pueblo. De noche, bares en la arena con espectáculos de fuego.",s:"Con la marea baja el agua se retira mucho."},
+ {id:"maya-bay",c:"pp",z:"Ko Phi Phi Le",n:"Maya Bay",img:"maya-bay",g:[7.6780,98.7656],k:[209],a:["Maya Bay"],h:"Se hizo famosa con la película La playa (2000), con Leonardo DiCaprio. El turismo masivo dañó el coral y se cerró de 2018 a 2022 para recuperarlo; hoy vuelven a verse tiburones de punta negra.",s:"No se puede nadar. Tasa del parque nacional aparte, en efectivo. Contad con que cierra a las 17:00."},
+ {id:"pileh",c:"pp",z:"Ko Phi Phi Le",n:"Pileh Lagoon",img:"ko-phi-phi-le",g:[7.6890,98.7700],k:[209],a:["Pileh"],h:"Una laguna de agua turquesa casi cerrada por acantilados de caliza.",s:"La hora dorada, de 17:30 a 18:30, es la mejor luz."},
+ {id:"viking",c:"pp",z:"Ko Phi Phi Le",n:"Viking Cave",img:null,g:[7.6918,98.7666],k:[209],a:["Viking Cave"],h:"Cueva donde se recogen nidos de salangana para la sopa de nido de pájaro. Las pinturas de barcos en sus paredes, que alguien vio como drakkars vikingos, le dieron el nombre.",s:"No se entra: se ve desde el barco."},
+ {id:"bamboo",c:"pp",z:"Islas cercanas",n:"Bamboo Island y Mosquito Island",img:null,g:[7.8160,98.7880],k:[209],a:["Bamboo Island","Mosquito"],h:"Islas planas de arena blanca al norte de Phi Phi Don, dentro del parque nacional. Buen snorkel.",s:"Tasa del parque nacional en efectivo."},
+ {id:"railay-west",c:"kr",z:"Railay",n:"Railay West",img:"railay-beach",g:[8.0115,98.8370],k:[210,211,212],a:["Railay West"],h:"Railay es una península a la que solo se llega en barco, porque las paredes de caliza la separan de tierra firme. Es uno de los destinos de escalada más conocidos de Asia.",s:"La playa del atardecer."},
+ {id:"phra-nang",c:"kr",z:"Railay",n:"Phra Nang Beach y su cueva",img:null,g:[8.0058,98.8390],k:[211],a:["Phra Nang"],h:"La cueva está dedicada a Phra Nang, una princesa marina. Los pescadores le dejan como ofrenda falos de madera de todos los tamaños para pedir fertilidad y buena pesca.",s:"A primera hora, antes de los barcos de excursión. 10 min a pie desde Railay East."},
+ {id:"railay-lagoon",c:"kr",z:"Railay",n:"Mirador y laguna de Railay",img:null,g:[8.0085,98.8395],k:[211],a:["mirador y laguna"],h:"Un sendero empinado con cuerdas sube a un mirador sobre las dos playas y baja a una laguna escondida dentro de la roca.",s:"Por la mañana, con calzado que agarre. La bajada a la laguna es de escalada fácil y se ensucia uno de barro."},
+ {id:"ao-nang",c:"kr",z:"Ao Nang",n:"Playa de Ao Nang",img:"ao-nang",g:[8.0315,98.8225],k:[212,213],a:["Ao Nang"],h:"El pueblo turístico de la costa de Krabi, de donde salen los longtails a Railay y a las islas.",s:"Atardecer en la playa; paseo marítimo con restaurantes."},
+ {id:"hong",c:"kr",z:"Islas Hong",n:"Hong Islands",img:null,g:[8.0780,98.6740],k:[213],a:["Hong Islands","Hong Lagoon"],h:"«Hong» significa habitación: la isla principal esconde una laguna interior rodeada de acantilados, a la que se entra por un paso estrecho.",s:"La entrada depende de la marea. Tasa del parque nacional en efectivo."},
+ {id:"wat-phra-singh",c:"cm",z:"Ciudad vieja",n:"Wat Phra Singh",img:"wat-phra-singh",g:[18.7887,98.9812],k:[214],a:["Wat Phra Singh"],h:"Fundado en 1345, guarda el Buda Phra Singh («el Buda león»), muy venerado. La pequeña sala Viharn Lai Kham tiene algunos de los mejores murales lanna.",s:"A 150 m del hotel. Hombros y rodillas cubiertos."},
+ {id:"wat-chedi-luang",c:"cm",z:"Ciudad vieja",n:"Wat Chedi Luang",img:"wat-chedi-luang",g:[18.7869,98.9866],k:[214],a:["Wat Chedi Luang"],h:"Su gran chedi llegó a medir unos 80 m y fue la construcción más alta del reino lanna. Un terremoto en 1545 derribó la parte superior. Durante casi un siglo guardó el Buda Esmeralda, hoy en Bangkok.",s:"Por la tarde hay «monk chat»: monjes que charlan con los visitantes."},
+ {id:"wat-sri-suphan",c:"cm",z:"Wua Lai (sur de la ciudad vieja)",n:"Wat Sri Suphan (templo de plata)",img:"wat-sri-suphan",g:[18.7787,98.9834],k:[214],a:["Wua Lai","Sri Suphan"],h:"El templo del barrio de los plateros, con la sala de ordenación cubierta de plata y aluminio repujados por los artesanos del barrio.",s:"Por tradición, las mujeres no entran en la sala de plata. Iluminado de noche."},
+ {id:"tha-phae",c:"cm",z:"Ciudad vieja",n:"Puerta Tha Phae y Sunday Walking Street",img:"tha-phae-gate",g:[18.7878,98.9933],k:[214],a:["Tha Phae","Sunday Walking Street"],h:"La puerta este de la muralla del siglo XIII. Cada domingo, desde aquí y por Ratchadamnoen Road, se monta el mercado de artesanía más grande de la ciudad.",s:"De 16:00 a 22:00–23:00. Cenar en los puestos."},
+ {id:"bo-sang",c:"cm",z:"Este (San Kamphaeng)",n:"Bo Sang y San Kamphaeng",img:"bo-sang",g:[18.7692,99.0750],k:[215],a:["Bo Sang","San Kamphaeng"],h:"Bo Sang es el pueblo de las sombrillas de papel de morera pintadas a mano; San Kamphaeng, el de la seda y los tejidos.",s:"Mejor con coche y conductor o Grab."},
+ {id:"maiiam",c:"cm",z:"Este (San Kamphaeng)",n:"MAIIAM",img:null,g:[18.7640,99.0800],k:[215],a:["MAIIAM"],h:"Museo de arte contemporáneo en un antiguo almacén con la fachada cubierta de espejos.",s:"Cierra los martes."},
+ {id:"wat-umong",c:"cm",z:"Suthep (al pie de la montaña)",n:"Wat Umong",img:"wat-umong",g:[18.7832,98.9513],k:[216],a:["Wat Umong"],h:"Un templo en el bosque con túneles excavados hace unos 700 años para que meditaran los monjes. En los árboles cuelgan carteles con proverbios: los llaman «los árboles que hablan».",s:"Al lado está Baan Kang Wat, la aldea de artistas."},
+ {id:"doi-suthep",c:"cm",z:"Suthep (al pie de la montaña)",n:"Wat Phra That Doi Suthep",img:"wat-phra-that-doi-suthep",g:[18.8050,98.9216],k:[216],a:["Doi Suthep"],h:"Fundado en 1383. Cuenta la leyenda que una reliquia de Buda se colocó sobre un elefante blanco, que subió la montaña, barritó tres veces y murió en este lugar. Se sube por una escalera de unos 300 escalones flanqueada por serpientes naga.",s:"A 30 min en songthaew o Grab. Al atardecer se ve toda la ciudad."},
+ {id:"wat-lok-moli",c:"cm",z:"Ciudad vieja",n:"Wat Lok Moli",img:"wat-lok-moli",g:[18.7966,98.9840],k:[217],a:["Wat Lok Moli"],h:"Templo lanna del siglo XIV con una gran chedi de ladrillo sin restaurar, justo fuera de la puerta norte.",s:"Abre a las 6:00. Entrada gratuita."},
+ {id:"wat-chiang-man",c:"cm",z:"Ciudad vieja",n:"Wat Chiang Man",img:"wat-chiang-man",g:[18.7938,98.9890],k:[217],a:["Wat Chiang Man"],h:"El templo más antiguo de Chiang Mai: el rey Mengrai lo fundó a finales del siglo XIII en el lugar donde acampó mientras se construía la ciudad. Su chedi está sostenida por elefantes.",s:"Esquina noreste de la ciudad vieja."},
+ {id:"warorot",c:"cm",z:"Junto al río",n:"Mercado Warorot y Ton Lam Yai",img:null,g:[18.7902,99.0007],k:[217],a:["Warorot","Ton Lam Yai"],h:"El gran mercado local de la ciudad («Kad Luang»), con el mercado de flores Ton Lam Yai al lado, junto al río Ping.",s:"Buen sitio para comprar café, té y especias del norte."},
+ {id:"white-temple",c:"cr",z:"Sur de la ciudad",n:"Templo Blanco (Wat Rong Khun)",img:"wat-rong-khun",g:[19.8247,99.7633],k:[218],a:["Templo Blanco"],h:"Obra del artista Chalermchai Kositpipat, que empezó en 1997 y sigue en construcción. El blanco representa la pureza de Buda y los espejos, su sabiduría. Para entrar se cruza un puente sobre cientos de manos que salen del infierno; dentro, los murales mezclan budismo con superhéroes y cultura pop.",s:"Abre a las 8:00. Entrada de 200 THB. No se pueden hacer fotos dentro."},
+ {id:"baan-dam",c:"cr",z:"Norte de la ciudad",n:"Baan Dam (Casa Negra)",img:"baan-dam-museum",g:[19.9920,99.8600],k:[218],a:["Baan Dam"],h:"El contrapunto oscuro del Templo Blanco: unas 40 casas negras del artista Thawan Duchanee, llenas de pieles, cuernos y huesos.",s:"Abre a las 9:00 y cierra de 12:00 a 13:00. Entrada de 80 THB."},
+ {id:"blue-temple",c:"cr",z:"Norte de la ciudad",n:"Templo Azul (Wat Rong Suea Ten)",img:"wat-rong-suea-ten",g:[19.9230,99.8410],k:[218],a:["Templo Azul"],h:"Terminado en 2016 por un alumno de Chalermchai. Su nombre significa «la casa del tigre bailarín», por los tigres que saltaban por aquí cuando era selva.",s:"Gratis. El interior azul con el Buda blanco es lo más fotogénico."},
+ {id:"choui-fong",c:"cr",z:"Norte (Mae Chan)",n:"Plantación de té Choui Fong",img:"doi-mae-salong",g:null,k:[218],a:["Choui Fong"],h:"Plantación con terrazas de té sobre las colinas y una tienda con salón de té. Las colinas de esta zona, como Doi Mae Salong, se poblaron de excombatientes chinos del Kuomintang que trajeron el cultivo del oolong.",s:"A unos 45 min al norte. Mejor con coche y conductor."},
+ {id:"clock",c:"cr",z:"Centro",n:"Torre del Reloj",img:null,g:[19.9072,99.8306],k:[218],a:["Torre del Reloj"],h:"Diseñada también por Chalermchai Kositpipat, en dorado. Por la noche tiene un espectáculo de luz y música.",s:"Espectáculo a las 19:00, 20:00 y 21:00 (confirmar)."},
+ {id:"huay-pla-kang",c:"cr",z:"Afueras",n:"Wat Huay Pla Kang",img:null,g:[19.9369,99.7843],k:[219],a:["Wat Huay Pla Kang"],h:"Una estatua blanca gigante de Guanyin, la diosa de la misericordia, de unos 69 m, junto a una pagoda de nueve pisos. Se puede subir por dentro de la estatua.",s:"Entrada pequeña para subir a la estatua (confirmar)."},
+ {id:"night-bazaar-cr",c:"cr",z:"Centro",n:"Night Bazaar de Chiang Rai",img:null,g:[19.9050,99.8340],k:[217],a:["Night Bazaar"],h:"Mercado nocturno con ropa, artesanía y una zona de comida con escenario.",s:"Todo muy barato. Regatear."}];
+
+const PHOTOS={
+ bkk:[["Wat Arun al atardecer","Desde la orilla de Tha Tien, frente al templo: hacia las 18:00."],["El Gran Buda de Wat Paknam","Desde la terraza de Masonia Tree Coffee Cafe o desde 838 Soi Thoet Thai 26."],["Monte Dorado","Arriba, al atardecer: vista de 360° sobre la ciudad vieja."],["Pies del Buda reclinado","En Wat Pho, desde el extremo de los pies, con los 108 símbolos de nácar."],["Mercado de Maeklong","Justo cuando pasa el tren; preguntad la hora al guía."],["Benjakitti","La pasarela elevada hacia las 17:00, con los rascacielos detrás."],["Talat Noi","Arte urbano y la mansión So Heng Tai, por la mañana."],["Yaowarat de noche","Los carteles de neón a partir de las 19:00."]],
+ sr:[["Angkor Wat al amanecer","A la izquierda del estanque norte, para el reflejo de las cinco torres."],["Ta Prohm","Las raíces sobre las puertas, a primera hora o por la tarde."],["Rostros del Bayon","Con la luz lateral de la mañana."],["Pre Rup","El atardecer desde lo alto del templo (día 2)."],["Beng Mealea","Las pasarelas de madera entre bloques caídos."]],
+ pp:[["Mirador de Phi Phi","Al atardecer, con las dos bahías."],["Maya Bay","Hacia las 15:30: el agua se ve más turquesa que más tarde."],["Pileh Lagoon","Hora dorada, 17:30–18:30. El modo HDR o un polarizador ayudan con los reflejos."],["Regreso en barco","Los acantilados a contraluz al ponerse el sol."]],
+ kr:[["Railay West","El atardecer con los longtails en la orilla."],["Phra Nang","A primera hora, con la cueva y el islote de Ko Rang Nok."],["Mirador de Railay","Vista de las dos playas a media mañana."],["Hong Lagoon","Desde el barco, al entrar a la laguna."]],
+ cm:[["Doi Suthep","La ciudad al atardecer desde la terraza del templo."],["Wat Chedi Luang","La chedi en ruinas con los elefantes, al final de la tarde."],["Wat Umong","Los túneles con luz natural."],["Wat Sri Suphan","El templo de plata iluminado de noche."]],
+ cr:[["Templo Blanco","A las 8:00, con el reflejo en el estanque y sin gente."],["Templo Azul","El Buda blanco dentro del salón azul."],["Wat Huay Pla Kang","La Guanyin blanca desde la pagoda."],["Torre del Reloj","Iluminada durante el espectáculo de la noche."]]};
+
+const STREETS={
+ bkk:[["Phra Athit Road","Junto al río y al fuerte Phra Sumen: bares pequeños y cafés, más local que Khao San.",[13.7603,100.4954]],["Khao San Road","La calle mochilera, de noche.",[13.7589,100.4974]],["Yaowarat Road","El corazón de Chinatown: tiendas de oro de día y comida callejera de noche.",[13.7398,100.5099]],["Song Wat Road","Almacenes antiguos, cafés y tiendas entre Talat Noi y Chinatown.",[13.7395,100.5090]],["Charoen Krung","La primera calle asfaltada de Bangkok (1864): galerías, Warehouse 30 y cafés entre los sois 30 y 44.",[13.7262,100.5146]],["Ari (Soi Ari 1–4)","Barrio residencial de cafés y restaurantes, donde dormís del 6 al 8.",[13.7797,100.5446]]],
+ sr:[["Pub Street y Old Market","Bares, restaurantes y el mercado antiguo (Psar Chas).",[13.3546,103.8550]],["Kandal Village","Calle Hup Guan: tiendas de diseño y cafés.",[13.3593,103.8580]],["Paseo del río","Bonito al anochecer, con los puestos del mercado nocturno.",[13.3560,103.8570]]],
+ pp:[["Callejones de Ton Sai","Sin coches: tiendas, cafés y el muelle.",[7.7387,98.7684]]],
+ kr:[["Walking Street de Railay","El camino entre Railay East y West, con bares y restaurantes.",[8.0110,98.8390]],["Paseo marítimo de Ao Nang","Restaurantes y tiendas frente a la playa.",[8.0315,98.8225]]],
+ cm:[["Ratchadamnoen Road","La calle de la Sunday Walking Street (día 14).",[18.7880,98.9900]],["Wua Lai Road","El barrio de los plateros, al sur de la muralla.",[18.7790,98.9850]],["Nimmanhaemin","El barrio moderno: cafés de especialidad, tiendas y galerías.",[18.7990,98.9680]],["Tha Phae Road","De la puerta Tha Phae al río, con templos y tiendas antiguas.",[18.7880,98.9960]]],
+ cr:[["Jetyod Road","La calle de vuestro hotel: bares y restaurantes cerca de la Torre del Reloj.",[19.9060,99.8300]],["Banphaprakan Road","La de la Torre del Reloj.",[19.9072,99.8306]]]};
+
+/* Tours: ck = tarea de la lista que lo marca como reservado */
+const TOURS=[
+ {k:128,c:"bkk",n:"Wat Pho y Wat Arun",t:"Entrada",how:"Taquilla, en el día",ck:null},
+ {k:201,c:"bkk",n:"Gran Palacio y Buda Esmeralda",t:"Entrada",how:"Taquilla o web oficial del Gran Palacio; abre a las 8:30",ck:null},
+ {k:201,c:"bkk",n:"Títeres en Baan Silapin, 14:00",t:"Espectáculo",how:"Gratis, con donativo",ck:null},
+ {k:202,c:"sr",n:"Pase de 3 días de Angkor",t:"Entrada",how:"Taquilla oficial desde las 17:00 del día 2, o web de Angkor Enterprise",ck:"res15"},
+ {k:203,c:"sr",n:"Tuk-tuk para los templos",t:"Traslado",how:"Con el hotel",ck:"res7"},
+ {k:204,c:"sr",n:"Coche con conductor y aire",t:"Traslado",how:"Con el hotel",ck:"res7"},
+ {k:205,c:"sr",n:"Tour de Koh Ker y Beng Mealea",t:"Tour",how:"GetYourGuide; poner la fecha 5 de marzo",ck:"res4"},
+ {k:205,c:"sr",n:"Phare, el circo camboyano",t:"Espectáculo",how:"pharecircus.org",ck:"res5"},
+ {k:207,c:"bkk",n:"Excursión a Ayutthaya",t:"Tour",how:"Ayutthaya UNESCO; confirmar fecha y punto de recogida",ck:"res6"},
+ {k:209,c:"pp",n:"Tour privado en longtail",t:"Tour en barco",how:"Muelle de Tonsai o el hotel; cerrar precio, horario y ruta",ck:"res8"},
+ {k:211,c:"kr",n:"Kayak entre los acantilados",t:"Actividad",how:"Alquiler en la playa",ck:null},
+ {k:213,c:"kr",n:"Tour privado a Hong Islands",t:"Tour en barco",how:"Desde Ao Nang; cuadrar la hora con la marea",ck:"res9"},
+ {k:216,c:"cm",n:"Clase de cocina",t:"Actividad",how:"Mejor con visita al mercado",ck:"res10"},
+ {k:218,c:"cr",n:"Coche con conductor todo el día",t:"Traslado",how:"Templo Blanco, Baan Dam, Templo Azul y Choui Fong",ck:"res11"},
+ {k:220,c:"bkk",n:"Maeklong y Damnoen Saduak",t:"Tour",how:"Medio día, recogida hacia las 7:00",ck:"res12"},
+ {k:220,c:"bkk",n:"Crucero con cena por el Chao Phraya",t:"Tour en barco",how:"Reservar con antelación",ck:"res13"}];
+
+const RESERVAS=[
+ ["res1","Ferry Krabi → Phi Phi del 8 mar, 10:30 (Seatran)","1 semana antes"],
+ ["res2","Barco Phi Phi → Railay del 10 mar","1 semana antes"],
+ ["res3","Bus Greenbus Chiang Mai → Chiang Rai, 17 mar 14:00, clase VIP","1–2 semanas antes"],
+ ["res15","Pase de 3 días de Angkor","2 mar, o antes online"],
+ ["res4","Tour Koh Ker y Beng Mealea, 5 mar (GetYourGuide)","Pronto"],
+ ["res5","Phare Circus, 5 mar","Cuanto antes"],
+ ["res6","Tour a Ayutthaya, 7 mar: confirmar fecha y recogida","Pronto"],
+ ["res7","Siem Reap: transfer del aeropuerto y coche con conductor días 4 y 5","Con el hotel"],
+ ["res8","Tour privado en longtail por Phi Phi, 9 mar","Al llegar o antes"],
+ ["res9","Tour privado a Hong Islands, 13 mar","2–3 días antes"],
+ ["res10","Clase de cocina en Chiang Mai, 16 mar","2–4 semanas antes"],
+ ["res11","Coche con conductor en Chiang Rai, 18 mar","Pocos días antes"],
+ ["res12","Tour Maeklong y Damnoen Saduak, 20 mar","1–2 semanas antes"],
+ ["res13","Crucero con cena por el Chao Phraya, 20 mar","Con antelación"],
+ ["res14","Raan Jay Fai (si queréis probar)","Semanas antes"]];
+
+const COMPRAS={
+ bkk:[["Pratunam y Platinum","Ropa y accesorios al por mayor (día 20)."],["MBK","Souvenirs; réplicas de ropa de marca en la 3.ª planta (día 21)."],["Chatuchak","De todo: ropa, artesanía, cerámica, plantas (día 21)."],["ICONSIAM","Compras de última hora (día 22)."],["7-Eleven","Counterpain (pomada muscular), pasta de curry, pasta de dientes, mascarillas para el pelo, repelente y protector solar."],["SuperRich","Para cambiar dinero; también en el aeropuerto."]],
+ sr:[["Café camboyano","F Café: café de Mondulkiri, 8–13 € los 500 g. Como mucho 500 g: el té sale mejor en Tailandia."],["Té camboyano","Senteurs d'Angkor: 150 g por 7 USD (jazmín, loto, lemongrass)."],["Artisans Angkor","Artesanía de los talleres, a precio fijo (día 6)."],["Old Market","Pimienta de Kampot, krama (el pañuelo camboyano), seda."]],
+ pp:[["Ton Sai Village","Ropa de playa y lo que falte para el barco."]],
+ kr:[["Krabi Town","Mercado nocturno de fin de semana (confirmar), a 30 min de Ao Nang."]],
+ cm:[["Akha Ama Coffee","Café en grano de comunidades del norte. ROSETTA vende café local a 300 ฿ los 500 g."],["Sunday Walking Street","El mejor mercado de artesanía, café y té (día 14)."],["Bo Sang y San Kamphaeng","Sombrillas pintadas, seda y tejidos (día 15)."],["Warorot y Ton Lam Yai","Café, té, especias y artesanía (día 17)."],["Presupuesto de café y té","Café tailandés 500 g: 12 €. Oolong 500 g: 10 €. Té verde 500 g: 7 €. Café en grano con tueste reciente y té en hoja suelta."]],
+ cr:[["Choui Fong Tea","Oolong y té verde; el Jin Xuan cuesta 570 ฿ los 500 g (día 18)."],["Night Bazaar","Ropa, accesorios, maletas; todo muy barato (día 17)."]]};
+
+const SABER=[["Dinero","Llevar efectivo. Cambiar en SuperRich (también en el aeropuerto). En Camboya se paga casi todo en dólares, mejor en billetes nuevos y pequeños."],["Transporte","Comparar siempre el precio de Bolt con el de Grab antes de pedir."],["Templos","Hombros y rodillas cubiertos y descalzos en las salas. No señalar a Buda con los pies ni tocar la cabeza de nadie."],["Apps","Routes, para usarla como guía con audio."],["Salud","Hay dengue en toda la región: repelente con DEET."]];
+const MALETA=[
+ ["Ropa (cada uno)",[
+  ["Camisetas transpirables","7","Algodón fino o técnica. Con lavandería cada semana basta para 24 días."],
+  ["Camisas de lino o manga larga fina","2","Para templos y para los mosquitos al anochecer."],
+  ["Pantalones largos ligeros","2","Templos: rodillas y hombros cubiertos (Gran Palacio, Angkor, Doi Suthep)."],
+  ["Pantalones cortos o bermudas","3","Mejor hasta la rodilla."],
+  ["Ropa interior","8",""],
+  ["Calcetines finos","6","Para las zapatillas de caminar."],
+  ["Bañadores","2","Uno se seca mientras usáis el otro."],
+  ["Sudadera o forro fino","1","Aviones, buses y restaurantes con aire muy fuerte; mañanas frescas en el norte."],
+  ["Chubasquero o poncho ligero","1","Opcional: marzo es temporada seca."],
+  ["Un conjunto para la cena de los 40","1","Para una noche especial: rooftop o crucero."],
+  ["Pijama ligero","1",""]]],
+ ["Calzado",[
+  ["Zapatillas cómodas para caminar","1 par cada uno","Angkor y ciudades: muchos kilómetros al día."],
+  ["Escarpines o zapatos de agua","1 par cada uno","Para no cortaros con el coral en Phi Phi, Railay y Hong."],
+  ["Chanclas","1 par cada uno","Playa, ducha y templos (se quitan rápido)."],
+  ["Sandalias de trekking (opcional)","1 par","Sirven para barco, playa y ciudad."]]],
+ ["Playa y sol",[
+  ["Gafas de sol","2",""],
+  ["Gorra o sombrero","2",""],
+  ["Toalla de microfibra","2","Excursiones en barco."],
+  ["Bolsa estanca (dry bag)","1","Para el móvil y la cartera en los barcos."],
+  ["Protector solar y after-sun","","Mejor comprarlo allí: es más barato (lo dice vuestra hoja)."],
+  ["Gafas de snorkel (opcional)","2","En los tours las prestan, pero no siempre en buen estado."]]],
+ ["Electrónica",[
+  ["Móviles","2",""],
+  ["Cargadores y cables USB-C","2",""],
+  ["Batería externa (power bank)","1–2","Siempre en el equipaje de mano: no se puede facturar."],
+  ["Adaptador de enchufe universal","2","Tailandia usa A/B/C/O y Camboya A/C/G."],
+  ["Linterna LED o frontal","1–2","Para el amanecer en Angkor Wat y las cuevas."],
+  ["Auriculares","2","Vuelos largos y la app Routes de audioguía."]]],
+ ["Salud y aseo",[
+  ["Botiquín básico","1","Ibuprofeno, paracetamol, antidiarreico, suero oral, tiritas, antiséptico."],
+  ["Medicación personal","","Con la receta, en el equipaje de mano."],
+  ["Repelente de mosquitos","","Se compra en 7-Eleven (vuestra hoja)."],
+  ["Gel hidroalcohólico y pañuelos","",""],
+  ["Neceser","2",""]]],
+ ["Documentos y dinero",[
+  ["Pasaportes","2","Validez de 6 meses o más."],
+  ["E-visa de Camboya impresa","2",""],
+  ["Seguro de viaje (copia)","",""],
+  ["Copias de pasaportes y reservas","","En papel y en el móvil."],
+  ["Tarjetas sin comisión","2",""],
+  ["Dólares en billetes nuevos","","Para Camboya: no aceptan billetes rotos o viejos."]]],
+ ["Varios",[
+  ["2 botellas de vino","2","En la facturada, envueltas o con protector. Tailandia permite 1 litro por persona: una botella en cada mochila."],
+  ["Mochila pequeña de día","2","Para las excursiones, como equipaje de mano."],
+  ["Candado (TSA)","2","Para las mochilas facturadas."],
+  ["Bolsas para la ropa sucia","2",""],
+  ["Botella reutilizable","2",""],
+  ["Fular o pañuelo","1","Cubrir hombros en un templo de improviso."]]]
+];
+
+const IMGS={"jim-thompson-house": 1, "chiang-mai": 1, "wat-paknam-bhasicharoen": 1, "museum-siam": 1, "banteay-samre": 1, "wat-pho": 1, "grand-palace": 1, "benchakitti-park": 1, "tha-phae-gate": 1, "wat-phra-kaew": 1, "wat-mahathat-ayutthaya": 1, "mbk-center": 1, "wat-saket": 1, "wat-yai-chai-mongkhon": 1, "angkor-wat": 1, "doi-mae-salong": 1, "ayutthaya-city": 1, "wat-rong-khun": 1, "pre-rup": 1, "maeklong-railway-market": 1, "railay-beach": 1, "yaowarat-road": 1, "baphuon": 1, "siam-paragon": 1, "bayon": 1, "wat-arun": 1, "iconsiam": 1, "chao-phraya-river": 1, "wihan-phra-mongkhon-bophit": 1, "sanam-luang": 1, "wat-traimit": 1, "chatuchak-weekend-market": 1, "bangkok-art-and-culture-centre": 1, "koh-ker": 1, "bangkok": 1, "patpong": 1, "talat-noi": 1, "khaosan-road": 1, "damnoen-saduak-floating-market": 1};const IMGMETA={"bangkok": "4Y1A1159_Bangkok_(33536795515).jpg", "wat-pho": "พระพุทธไสยาสวัดพระเชตุพน.jpg", "wat-arun": "เจดีย์ประธานทรงปรางค์วัดอรุณ2.jpg", "grand-palace": "0005574_-_Wat_Phra_Kaew_006.jpg", "sanam-luang": "Sanam_Luang_Bangkok.jpg", "museum-siam": "Museum_Siam_20250825.jpg", "wat-saket": "วัดสระเกศ-2.jpg", "wat-paknam-bhasicharoen": "(2023)_คลองด่าน_กรุงเทพมหานคร_(2).jpg", "jim-thompson-house": "Main_House_of_Jim_Thompson_photo_Don_Ramey_Logan.jpg", "bangkok-art-and-culture-centre": "BKK_Art_and_Culture_Centre_(II).jpg", "maeklong-railway-market": "Talad_Rom_Hoop_(II).jpg", "chao-phraya-river": "Chao_Phraya_River_-_Bangkok_-_northwards_-_from_King_Taksin_Bridge_-_2021.jpg", "angkor-wat": "Angkor_Wat.jpg", "bayon": "Bayon,_Angkor_Thom,_Camboya,_2013-08-17,_DD_37.JPG", "baphuon": "2016_Angkor,_Angkor_Thom,_Baphuon_(17).jpg", "pre-rup": "Pre_Rup,_Angkor,_Camboya,_2013-08-16,_DD_13.JPG", "banteay-samre": "Banteay_Samre,_Cambodia_(2212223080).jpg", "koh-ker": "0505280017PThompyramid.jpg", "railay-beach": "Railay_Beach_5.jpg", "chiang-mai": "0020-วัดพระสิงห์วรมหาวิหาร.jpg", "tha-phae-gate": "Chiang_Mai_-_East_gate_of_the_city_wall_-_0001.jpg", "wat-rong-khun": "Wat_Rong_Khun_-_Chiang_Rai.jpg", "doi-mae-salong": "2019_01_View_over_the_eastern_end_of_Mae_Salong.jpg", "ayutthaya-city": "Ayutthaya_Historical_Park_(49814043183).jpg", "wat-phra-kaew": "Wat_Phra_Kaew_by_Ninara_TSP_edit_crop.jpg", "khaosan-road": "2016_Bangkok,_Dystrykt_Phra_Nakhon,_Ulica_Khaosan_(08).jpg", "chatuchak-weekend-market": "Bangkok_-_Jatujak_Market_02.JPG", "mbk-center": "MBK_CENTER_(8).jpg", "siam-paragon": "Siam_Paragon_06.23.jpg", "patpong": "Bangkok-Bang_Rak_-_Patpong_during_midday_พัฒน์พงศ์_ตอนกลางวัน_(2026_Jul)_-_IMG_02.jpg", "talat-noi": "Rong_Kuak_Shrine_Talat_Noi_ศาลเจ้าโรงเกือก_ตลาดน้อย_2021_June.jpg", "wat-traimit": "0005387_-_Wat_Traimitr_Withayaram_003.jpg", "yaowarat-road": "(2022)_ตึกแถวริมถนนเยาวราช_เขตสัมพันธวงศ์_กรุงเทพมหานคร_(4).jpg", "iconsiam": "Magnolias_Waterfront_Residences_Iconsiam.jpg", "damnoen-saduak-floating-market": "Understanding_the_\"floating_market\"_(15801439261).jpg", "benchakitti-park": "Bangkok_Benjakiti_Park_2.jpg", "wat-yai-chai-mongkhon": "เจดีย์ประธาน_วัดใหญ่ชัยมงคล.jpg", "wat-mahathat-ayutthaya": "2025-02-03_Wat_Maha_That_(Ayutthaya)_วัดมหาธาตุ_อยุธยา_-_img_15.jpg", "wihan-phra-mongkhon-bophit": "Wihan_Phra_Mongkhon_Bophit_20231230.jpg", "wat-lokayasutharam": "Wat_Lokaya_Suttha_in_Ayutthaya_Thailand_001.jpg", "wat-phra-si-sanphet": "Wat_Phra_Si_Sanphet_Ayutthaya_Historic_Park_Thailand_by_Don_Ramey_Logan.jpg", "siem-reap": "Front_porch_of_Wat_Damnak.jpg", "terrace-of-the-elephants": "Terraza_de_los_Elefantes,_Angkor_Thom,_Camboya,_2013-08-16,_DD_03.jpg", "ta-prohm": "Ta_Prohm_(III).jpg", "banteay-srei": "Banteay_Srei_full2.jpg", "preah-khan": "Preah_Khan,_Angkor,_Camboya,_2013-08-17,_DD_26.JPG", "neak-pean": "Neakpeancentralpond2014.jpg", "ta-som": "Gopura_du_temple_Ta_Som_(Angkor)_(6973281033).jpg", "beng-mealea": "Bengmealea.jpg", "angkor-national-museum": "Angkor_National_Museum_(II).jpg", "ko-phi-phi-don": "Isla_Ko_Phi_Phi_Don,_Tailandia,_2013-08-19,_DD_02.JPG", "ko-phi-phi-le": "Maya_Bay,_Thailand_by_Mike_Clegg_Photography.jpg", "maya-bay": "Maya_Bay,_Thailand_by_Mike_Clegg_Photography.jpg", "ao-nang": "Ao_Nang_beach_panorama_1.jpg", "wat-phra-singh": "Wat_Phra_Sing,_Chiang_Mai_(I).jpg", "wat-chedi-luang": "เจดีย์หลวง.jpg", "wat-phra-that-doi-suthep": "Wat_Phra_That_Doi_Suthep_-_Chiang_Mai.jpg", "wat-umong": "Wat_Umong_Suan_Phutthatham.jpg", "wat-lok-moli": "(2020)_วัดโลกโมฬี_อ.เมือง_จ.เชียงใหม่_(1).jpg", "wat-chiang-man": "Wat_Chiang_Man_(I).jpg", "wat-sri-suphan": "Wat_Si_Suphan,_Chiang_Mai.jpg", "bo-sang": "Schirm_rot_mit_Aufschrift_Bo_Sang_Ching_Mai_Thailand.jpg", "chiang-mai-night-bazaar": "CHIANG_MAI_NIGHT_BAZAAR_THAILAND_FEB_2012_(6869571256).jpg", "chiang-rai": "หอนาฬิกาเชียงราย_Chiang_Rai_Clock_Tower.jpg", "baan-dam-museum": "Muzeum_Baan_Dam,_nazywane_„Czarnym_Domem”_w_Chiang_Rai,_Tajlandia.jpg", "wat-rong-suea-ten": "Chiang_Rai_Blue_Temple_วัดร่องเสือเต้น.jpg", "wat-ratchaburana-ayutthaya": "Entrance_of_Wat_Ratchaburana_(Ayutthaya).jpg", "phare-ponleu-selpak": "BRINKHOFF_010497.jpg", "phi-phi-islands": "KohPhiPhi.JPG", "doi-suthep": "Doi_Suthep_2026.jpg", "damnoen-saduak-district": "Ratchaburi_Damnoen_Saduak_Floating_Market_3.jpg", "khlong-bang-luang": "(2023)_คลองบางกอกใหญ่_กรุงเทพมหานคร_(29).jpg", "lumphini-park": "Aerial_view_of_Lumphini_Park.jpg", "song-wat-road": "ตึกแขกถนนทรงวาด_2.jpg", "charoen-krung-road": "Charoen_Krung_Road_April2021_ถนนเจริญกรุง.jpg", "phra-athit-road": "Thanon_Phra_Athit_01.jpg", "wat-ratchanatdaram": "03-วัดราชนัดดาราม.jpg", "asiatique-the-riverfront": "Asiatique_(II).jpg"};
+const SHEET="1mDGXzqemGVl1a4mdvWuJR8gzbEPWDeZjh-LNKaITYe0";
+const RANGES={ruta:"'Ruta oficial'!A1:I60",hosp:"Hospedaje!A1:L30",vuelos:"'Vuelos/buses/ferries'!A1:U40",comer:"'Donde comer'!A1:N300",pend:"Pendiente!A1:F80",lugares:"Lugares!A1:J500",playas:"'Mejores playas'!A1:D100"};
+RAW0.pend=PEND0;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const MES={feb:1,mar:2};
+const DIAS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const MESN=["enero","febrero","marzo"];
+const maps=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+const mapsG=g=>"https://www.google.com/maps/search/?api=1&query="+g[0]+","+g[1];
+const key=d=>d.getMonth()*100+d.getDate();
+const PIN='<svg width="15" height="15"><use href="#pin"/></svg>';
+const CHEV='<svg class="ch" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>';
+const LEAF='<svg width="44" height="30" viewBox="0 0 220 150"><use href="#lf"/></svg>';
+const now=new Date();const todayK=now.getFullYear()===2027?key(now):-1;
+
+let RAW=Object.assign({},RAW0,LS.get("tl2_raw",{}));
+let liveAt=LS.get("tl2_rawAt",null);
+
+/* ---------- parse ---------- */
+function table(rows){rows=(rows||[]).filter(r=>r&&r.length);const hi=rows.findIndex(r=>r.some(c=>String(c).trim()));const h=(rows[hi]||[]).map(c=>String(c).trim().toLowerCase());return rows.slice(hi+1).map(r=>{const o={};h.forEach((k,i)=>{if(k)o[k]=String(r[i]??"").trim()});return o})}
+function dayDate(s){const m=String(s).match(/(\d+)\s*(feb|mar)/i);return m?new Date(2027,MES[m[2].toLowerCase()],+m[1]):null}
+function dateSet(s){s=String(s||"").toLowerCase().replace(/(\d+)\s*[–-]\s*(\d+)/g,(m,a,b)=>{let o=[];for(let i=+a;i<=+b;i++)o.push(i);return o.join(" ")});const out=[];let p=[];(s.match(/\d+|feb|mar/g)||[]).forEach(t=>{if(/\d/.test(t))p.push(+t);else{p.forEach(n=>out.push(MES[t]*100+n));p=[]}});return out}
+const segs=c=>String(c).split("/").map(x=>x.trim()).filter(Boolean);
+const ALIAS={"Krabi":["Krabi","Ao Nang","Railay"],"Ao Nang":["Ao Nang","Krabi"],"Railay":["Railay","Krabi"]};
+let D={};
+/* puntos de la hoja: pestañas «Lugares» y «Mejores playas» */
+const BASE={S:SIGHTS.map(x=>Object.assign({},x)),ST:JSON.parse(JSON.stringify(STREETS)),CO:JSON.parse(JSON.stringify(COMPRAS)),PH:JSON.parse(JSON.stringify(PHOTOS))};
+const fold=v=>String(v||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+function cityId(t){t=fold(t);if(!t)return null;const c=CITIES.find(c=>fold(c.n)===t||c.id===t||(c.r||[]).some(r=>fold(r)===t))||CITIES.find(c=>t.includes(fold(c.n))||(c.r||[]).some(r=>t.includes(fold(r))));return c?c.id:null}
+function geo(...v){for(const x of v){const m=String(x||"").match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/);if(m)return[+m[1],+m[2]]}return null}
+const slug=t=>fold(t).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+function mergePlaces(){
+ SIGHTS.length=0;BASE.S.forEach(x=>SIGHTS.push(Object.assign({},x)));
+ [[STREETS,BASE.ST],[COMPRAS,BASE.CO],[PHOTOS,BASE.PH]].forEach(([o,b])=>{Object.keys(o).forEach(k=>delete o[k]);Object.keys(b).forEach(k=>o[k]=b[k].map(r=>r.slice()))});
+ D.nuevos=0;
+ const addSight=(c,n,z,desc,hist,dia,g,link)=>{const f=fold(n);let x=SIGHTS.find(s=>fold(s.n)===f||(s.a||[]).some(a=>fold(a)===f));
+  if(x){if(z)x.z=z;if(desc)x.s=desc;if(hist)x.h=hist;if(g)x.g=g;const ks=dateSet(dia);if(ks.length)x.k=ks;if(link)x.url=link;return}
+  SIGHTS.push({id:"h-"+slug(n),c,z:z||"Otros",n,img:null,g,k:dateSet(dia),a:[n],h:hist||"",s:desc||"",url:link,hoja:1});D.nuevos++};
+ const upsert=(arr,n,row)=>{const i=arr.findIndex(r=>fold(r[0])===fold(n));if(i>=0)arr[i]=row;else{arr.push(row);D.nuevos++}};
+ let last=null;
+ table(RAW.lugares).forEach(r=>{const n=r.nombre;if(!n)return;const c=cityId(r.ciudad)||last;if(!c)return;last=c;
+  const tipo=fold(r.tipo),desc=r["descripción"]||r.descripcion||"",link=/^https:\/\//.test(r["google maps"]||"")?r["google maps"]:null;
+  const g=geo(r.coordenadas,r["google maps"]);
+  if(/calle|paseo|barrio/.test(tipo)){STREETS[c]=STREETS[c]||[];upsert(STREETS[c],n,[n,desc,g,link])}
+  else if(/compra|tienda|shop/.test(tipo)){COMPRAS[c]=COMPRAS[c]||[];upsert(COMPRAS[c],n,[n,desc,g,link])}
+  else if(/foto/.test(tipo)){PHOTOS[c]=PHOTOS[c]||[];upsert(PHOTOS[c],n,[n,desc])}
+  else addSight(c,n,r.zona,desc,r.historia,r["día previsto"]||r["dia previsto"],g,link)});
+ let pc=null;
+ (RAW.playas||[]).forEach(row=>{const t=String((row||[])[0]||"").trim();if(!t)return;const id=cityId(t);if(id&&fold(t).length<=fold(cityOf(id).n).length+2){pc=id;return}if(pc)addSight(pc,t,"Playas",String(row[1]||"").trim(),"","",geo(row[2],row[1]),null)});
+}
+window.__setRaw=(k,v)=>{RAW[k]=v;build();return D.nuevos};
+function build(){
+ mergePlaces();
+ let m=1,prev=0;
+ D.days=table(RAW.ruta).filter(r=>r.fecha).map(r=>{const n=parseInt(r.fecha);if(n<prev)m=2;prev=n;const date=new Date(2027,m,n);return{date,k:key(date),salida:r.salida,llegada:r.llegada,ciudad:r.ciudad,tour:r.tour,compra:r["donde comprar"],precio:r.precio,notas:r.notas,cons:r.consideraciones}});
+ D.hosp=table(RAW.hosp).filter(h=>h.hotel&&h.fechas).map(h=>{const [a,b]=h.fechas.split(/[–-]/);const end=dayDate(b);let st=dayDate(a);if(!st&&end)st=new Date(2027,end.getMonth(),parseInt(a));return Object.assign({},h,{st,end})}).filter(h=>h.st&&h.end);
+ D.vuelos=table(RAW.vuelos).filter(v=>v.trayecto).map(v=>Object.assign({},v,{d:dayDate(v.fecha)})).sort((a,b)=>(a.d||0)-(b.d||0));
+ D.comer=table(RAW.comer).filter(r=>r["nombre del local"]).map(r=>({ciudad:r.ciudad,zona:r["zona / barrio"]||"Por confirmar",nombre:r["nombre del local"],tipo:r.tipo,esp:r.especialidad,pedir:r["qué pedir"],precio:(r["precio por persona"]||"").split(" ")[0],res:r["¿reserva?"],hor:r["horario / días de cierre"],dia:r["día previsto"],notas:r.notas,url:/^https:\/\//.test(r["google maps"]||"")?r["google maps"]:maps(r["nombre del local"]+" "+r.ciudad),ks:dateSet(r["día previsto"])}));
+ D.pend=table(RAW.pend).filter(p=>p.tarea);
+}
+const cityOf=id=>CITIES.find(c=>c.id===id);
+const daysOf=c=>D.days.filter(d=>segs(d.ciudad).some(s=>c.m.includes(s)));
+const hospOf=c=>D.hosp.filter(h=>c.m.includes(h.ciudad));
+const fmt=d=>DIAS[d.getDay()]+" "+d.getDate()+" de "+MESN[d.getMonth()];
+const dm=d=>String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0");
+const stayOn=d=>D.hosp.find(h=>d>=h.st&&d<h.end);
+const hotelName=h=>h.hotel.split("(")[0].split(".")[0].trim();
+const hotelAddr=h=>(h.hotel.match(/\(([^)]*)\)/)||[])[1]||"";
+function hotelInfo(h){
+ const n=(h.notas||"")+" "+(h["quién pagó"]||"");
+ const st=/pendiente de (pago|cobro)|pagado: 0|se paga (allí|más adelante)/i.test(n)?["Pendiente de pago","b-no"]:/(?<!si está )pagad[ao]/i.test(n)&&!/confirmar si está pagado/i.test(n)?["Pagado","b-ok"]:["Pago por confirmar","b-mid"];
+ const cm=n.match(/N[ºo°]\.?\s*de\s*(?:reserva|confirmaci[oó]n)\s*:?\s*([A-Z0-9\/-]{5,})/i);
+ const pin=n.match(/PIN:\s*(\d+)/i);
+ return{st,code:cm?cm[1]:null,pin:pin?pin[1]:null};
+}
+function img(slug,alt,cls){const s=slug&&IMGS[slug]?slug:null;return '<div class="ph '+(cls||"")+'">'+(s?'<img loading="lazy" src="img/'+s+'.jpg" alt="'+esc(alt||"")+'">':'<div class="noimg">'+LEAF+'</div>')+'</div>'}
+const sImg=s=>s.img&&IMGS[s.img]?s.img:(s.img2&&IMGS[s.img2]?s.img2:s.img);
+const cImg=c=>IMGS[c.img]?c.img:(c.img2&&IMGS[c.img2]?c.img2:c.img);
+
+/* sights mentioned in a text become popover links */
+function linkify(text,k){
+ let t=esc(text);const used=new Set();
+ SIGHTS.filter(s=>!k||s.k.includes(k)||true).forEach(s=>{(s.a||[]).forEach(a=>{if(used.has(s.id))return;const re=new RegExp("(^|[^\\wÁÉÍÓÚáéíóúñ])("+esc(a).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")(?![\\wáéíóúñ])","i");if(re.test(t)){t=t.replace(re,(m0,p,w)=>p+'<button class="slink" data-s="'+s.id+'">'+w+'</button>');used.add(s.id)}})});
+ return t;
+}
+function keyTimes(day){
+ const out=[];const fl=D.vuelos.filter(v=>v.d&&key(v.d)===day.k);
+ fl.forEach(v=>{if(v["hora salida"]&&/\d/.test(v["hora salida"]))out.push([v["hora salida"],(v.tipo||"Sale")+": "+v.trayecto+(v["nº vuelo / bus"]?" ("+v["nº vuelo / bus"]+")":"")+(v["hora llegada"]?" · llega "+v["hora llegada"]:"")])});
+ if(!fl.length&&day.salida)out.push([day.salida,"Sale: "+day.ciudad.replace(/\//g," → ")+(day.llegada?" · llega "+day.llegada:"")]);
+ (day.cons||"").split(/(?<=[.:])\s+(?=[A-ZÁÉÍÓÚ¿])/).forEach(sn=>{const m=sn.match(/\b(\d{1,2}:\d{2})\b/);if(m&&!out.some(o=>o[1]===sn.trim())&&!/^Plan anterior/i.test(sn))out.push([m[1],sn.trim()]);else if(!m&&/amanecer|atardecer|reserv/i.test(sn)&&sn.length<160)out.push(["★",sn.trim()])});
+ const tm=x=>{const m=x[0].match(/(\d+):(\d+)/);return m?(+m[1])*60+(+m[2]):2000};
+ return out.sort((a,b)=>tm(a)-tm(b)).slice(0,8);
+}
+function dayRoute(day){const ss=SIGHTS.filter(s=>s.k.includes(day.k)&&s.g);if(ss.length<2)return null;const pts=ss.slice(0,5).map(s=>s.g.join(","));return "https://www.google.com/maps/dir/?api=1&origin="+pts[0]+"&destination="+pts[pts.length-1]+(pts.length>2?"&waypoints="+encodeURIComponent(pts.slice(1,-1).join("|")):"")}
+function dayHTML(day,open){
+ const stay=stayOn(day.date);const kt=keyTimes(day);const r=dayRoute(day);
+ const rs=restFor(day);
+ return '<details class="day"'+(open?" open":"")+' id="day-'+day.k+'"><summary><span class="dd">'+dm(day.date)+'<small>'+DIAS[day.date.getDay()]+'</small></span><span><b style="font:500 16px Prompt">'+esc(segs(day.ciudad).join(" → "))+'</b>'+(day.k===todayK?'<span class="today-tag">HOY</span>':'')+'<br><span class="mut">'+esc((day.tour||"Día de viaje").slice(0,90))+(day.tour&&day.tour.length>90?"…":"")+'</span></span>'+CHEV+'</summary><div class="dbody">'+
+  (kt.length?'<div class="lbl">Horarios clave</div><ul class="times">'+kt.map(x=>'<li><b>'+esc(x[0])+'</b><span>'+linkify(x[1])+'</span></li>').join("")+'</ul>':'')+
+  (day.tour?'<div class="lbl">Plan</div><div class="plan">'+linkify(day.tour,day.k)+'</div>':'')+
+  (day.cons?'<div class="lbl">Cómo organizarlo</div><div class="tx">'+linkify(day.cons.replace(/^Plan anterior:[\s\S]*?\n\n/,""))+'</div>':'')+
+  (day.notas?'<div class="lbl">Notas</div><div class="tx">'+linkify(day.notas)+'</div>':'')+
+  (rs.length?'<div class="lbl">Dónde comer este día</div><div class="mut">'+rs.map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.nombre)+'</a>').join(" · ")+'</div>':'')+
+  (stay?'<div class="lbl">Dormís en</div><div>'+esc(hotelName(stay))+' · <a class="ml" href="'+esc(maps(hotelName(stay)+" "+stay.ciudad))+'" target="_blank" rel="noopener">Maps</a></div>':'')+
+  (r?'<div class="row"><a class="btn" href="'+esc(r)+'" target="_blank" rel="noopener">'+PIN+'Ruta del día en Google Maps</a></div>':'')+
+  '</div></details>';
+}
+function restFor(day){const cs=segs(day.ciudad).flatMap(c=>ALIAS[c]||[c]);return D.comer.filter(r=>r.ks.includes(day.k)&&cs.includes(r.ciudad))}
+function restHTML(r){return '<div class="rest"><div class="hd"><b>'+esc(r.nombre)+'</b><span class="p">'+esc(r.precio)+'</span></div><div class="mut">'+(r.tipo?'<span class="tag">'+esc(r.tipo)+'</span>':'')+esc(r.zona)+'</div>'+(r.esp?'<div>'+esc(r.esp)+'</div>':'')+(r.pedir?'<div><b>Pedir:</b> '+esc(r.pedir)+'</div>':'')+'<div class="mut">'+[r.hor&&("Horario: "+r.hor),r.res&&r.res!=="No"&&("Reserva: "+r.res),r.dia&&("Previsto: "+r.dia)].filter(Boolean).map(esc).join(" · ")+'</div>'+(r.notas?'<div class="mut">'+esc(r.notas)+'</div>':'')+'<a class="ml" href="'+esc(r.url)+'" target="_blank" rel="noopener">Abrir en Google Maps</a></div>'}
+function restByZone(list){const z={};list.forEach(r=>(z[r.zona]=z[r.zona]||[]).push(r));const keys=Object.keys(z).sort((a,b)=>(/confirmar|fuera de la ruta/i.test(a)?1:0)-(/confirmar|fuera de la ruta/i.test(b)?1:0));return keys.map(k=>'<div class="zone">'+esc(k)+'</div><div class="card">'+z[k].map(restHTML).join("")+'</div>').join("")}
+function sightCard(s){return '<button class="sight" data-s="'+s.id+'">'+img(sImg(s),s.n)+'<div class="b"><h4>'+esc(s.n)+'</h4><div class="mut">'+esc(s.z)+(s.k.length?' · '+s.k.map(k=>(k%100)+"/"+(Math.floor(k/100)+1)).join(", "):'')+'</div></div></button>'}
+function sightsByZone(list){const z={};list.forEach(s=>(z[s.z]=z[s.z]||[]).push(s));return Object.keys(z).map(k=>'<div class="zone">'+esc(k)+'</div><div class="sights">'+z[k].map(sightCard).join("")+'</div>').join("")}
+
+/* ---------- checks (shared through db when available) ---------- */
+let checks=LS.get("tl2_checks",{}),extras=LS.get("tl2_extras",[]),cfg=LS.get("tl2_cfg",{}),db=null;
+const pid=p=>"p:"+p.tarea.toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,60);
+function isDone(id,def){return id in checks?!!checks[id]:!!def}
+const tourStatus=t=>t.ck?(isDone(t.ck)?["Reservado","b-ok"]:["Por reservar","b-no"]):["En el día","b-mid"];
+async function setCheck(id,v){
+ if(id.startsWith("x:")){const e=extras.find(x=>x.id===id.slice(2));if(e)e.done=v;if(db)try{await db.collection("extras").doc(id.slice(2)).update({done:v})}catch(err){}}
+ else{checks[id]=v;if(db)try{await db.collection("checks").doc(id.replace(/[\/]/g,"-")).set({done:v,id})}catch(err){}}
+ LS.set("tl2_checks",checks);LS.set("tl2_extras",extras);route();
+}
+async function addExtra(text,list){const e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),text,done:false,ts:Date.now()};if(list)e.list=list;extras.push(e);LS.set("tl2_extras",extras);route();if(db)try{await db.collection("extras").doc(e.id).set(Object.assign({text,done:false,ts:e.ts},list?{list}:{}))}catch(err){}}
+async function delExtra(id){extras=extras.filter(e=>e.id!==id);LS.set("tl2_extras",extras);route();if(db)try{await db.collection("extras").doc(id).delete()}catch(err){}}
+(async()=>{
+ try{db=await window.claude?.use?.("db")}catch(e){db=null}
+ if(!db)return;
+ const rr=()=>{if(/checklist|maleta|burocracia|tours|^d-|inicio/.test(cur))route()};
+ db.collection("checks").onSnapshot(s=>{s.docs.forEach(d=>{const x=d.data()||{};checks[x.id||d.id]=!!x.done});LS.set("tl2_checks",checks);rr()},()=>{});
+ db.collection("extras").orderBy("ts").onSnapshot(s=>{extras=s.docs.map(d=>Object.assign({id:d.id},d.data()));LS.set("tl2_extras",extras);rr()},()=>{});
+ db.doc("config/main").onSnapshot(d=>{if(d.exists){cfg=d.data()||{};LS.set("tl2_cfg",cfg);if(cur==="mapa")route()}},()=>{});
+})();
+function ckRow(id,txt,meta,done,del){return '<label class="ck'+(done?" done":"")+'"><input type="checkbox" data-ck="'+esc(id)+'"'+(done?" checked":"")+'><span><span class="tt">'+esc(txt)+'</span>'+(meta?'<br><span class="mut">'+esc(meta)+'</span>':'')+'</span>'+(del?'<button class="x" data-del="'+esc(id)+'" aria-label="Borrar">×</button>':'')+'</label>'}
+
+/* ---------- views ---------- */
+const PAIR='<span class="pair" role="img" aria-label="Jorge y Paulo están aquí"><svg viewBox="0 0 44 34" width="50" height="39"><g class="j1"><circle cx="13" cy="7" r="4.6" fill="#e9c39b"/><path d="M8.4 6.2c.4-3.6 4.4-5.2 7.6-3.2 1.2.8 1.4 2.2 1.4 3" fill="#3b2a1e"/><path d="M8 13.5c0-1.8 2.2-2.8 5-2.8s5 1 5 2.8v8.5H8z" fill="#c8993a"/><path d="M8.5 22h3.6l-.6 10.5H8.8zM13.9 22h3.6l-.4 10.5h-2.7z" fill="#173a2b"/><path d="M8 14l-3.5 6.5" stroke="#e9c39b" stroke-width="2.4" stroke-linecap="round"/><path d="M18 14.5l4 4" stroke="#e9c39b" stroke-width="2.4" stroke-linecap="round"/></g><g class="j2"><circle cx="31" cy="7" r="4.6" fill="#d9a57c"/><path d="M26.4 7.4c-.2-3.8 3.4-5.6 6.8-4.2 1.8.8 2.6 2.6 2.4 4.4" fill="#1f1a17"/><path d="M27.6 10.4c1 1.4 5.8 1.4 6.8 0" stroke="#1f1a17" stroke-width="1.4" fill="none"/><path d="M26 13.5c0-1.8 2.2-2.8 5-2.8s5 1 5 2.8v8.5H26z" fill="#a3442a"/><path d="M26.5 22h3.6l-.6 10.5h-2.7zM31.9 22h3.6l-.4 10.5h-2.7z" fill="#5e6b33"/><path d="M26 14.5l-4 4" stroke="#d9a57c" stroke-width="2.4" stroke-linecap="round"/><path d="M36 14l3.5 6.5" stroke="#d9a57c" stroke-width="2.4" stroke-linecap="round"/></g><path class="hrt" d="M22 3.2c-.9-1.6-3.4-1-3.1.9.2 1.2 1.8 2.2 3.1 3.2 1.3-1 2.9-2 3.1-3.2.3-1.9-2.2-2.5-3.1-.9z" fill="#e0614d"/></svg></span>';
+function stopsHTML(d){
+ const S=[{s:"BCN",st:new Date(2027,1,27),end:new Date(2027,1,28)}].concat(D.hosp.map(h=>({s:({"Bangkok":"BKK","Siem Reap":"SRP","Phi Phi":"PP","Railay":"RLY","Ao Nang":"AON","Chiang Mai":"CNX","Chiang Rai":"CEI"})[h.ciudad]||h.ciudad.slice(0,3).toUpperCase(),st:h.st,end:h.end})),[{s:"BCN",st:new Date(2027,2,23),end:new Date(2027,2,24)}]);
+ let on=S.findIndex(s=>d>=s.st&&d<s.end);if(on<0)on=d<S[0].st?-1:S.length-1;const here=on<0?0:on;
+ const pct=on<0?0:on/(S.length-1);
+ return '<div class="stops"><div class="fill" style="width:calc((100% - 16px)*'+pct+')"></div>'+S.map((s,i)=>'<div class="st'+(i<on?" done":"")+(i===on?" on":"")+'">'+(i===here?PAIR:'')+'<i></i>'+esc(s.s)+'</div>').join("")+'</div>';
+}
+function vInicio(){
+ const first=D.days[0],last=D.days[D.days.length-1];const diff=Math.ceil((first.date-now)/864e5);
+ const td=D.days.find(d=>d.k===todayK);
+ const pendN=D.pend.filter(p=>!isDone(pid(p),/true/i.test(p.hecho))&&/Documentos|Salud|Dinero/.test(p["categoría"])).length+RESERVAS.filter(r=>!isDone(r[0])).length;
+ let h='<section class="hello"><svg class="leaf" aria-hidden="true"><use href="#lf"/></svg>';
+ if(td){const c=CITIES.find(c=>segs(td.ciudad).some(s=>c.m.includes(s)));h+='<div class="k">'+td.date.getDate()+'</div><h2>Hoy, '+esc(fmt(td.date))+' · '+esc(segs(td.ciudad).join(" → "))+'</h2><p>'+esc(td.tour||"Día de viaje")+'</p><div class="row"><a class="btn" href="#ruta">Ver el día completo</a>'+(c?'<a class="btn alt" href="#d-'+c.id+'">'+esc(c.n)+'</a>':'')+'</div>'}
+ else if(diff>0){h+='<div class="k">'+diff+'</div><h2>días para Bangkok</h2><p>Salís de Barcelona el sábado 27 de febrero a las 8:30. Quedan '+pendN+' cosas pendientes antes de salir.</p><div class="row"><a class="btn" href="#checklist">Ver lo pendiente</a></div>'}
+ else h+='<h2>¡Feliz 40, Jorge!</h2><p>El viaje terminó el '+esc(fmt(last.date))+'. Aquí queda todo para recordarlo.</p>';
+ h+=stopsHTML(td?td.date:now)+'</section>';
+ h+='<div class="sec"><h2>Destinos <small>en el orden del viaje</small></h2><div class="grid">'+CITIES.map(c=>{const hs=hospOf(c);const fechas=hs.map(x=>x.fechas).join(" y ");const noches=hs.reduce((a,x)=>a+(+x.noches||0),0);return '<a class="dest" href="#d-'+c.id+'">'+(IMGS[cImg(c)]?'<img src="img/'+cImg(c)+'.jpg" alt="">':'')+'<div class="ov"><span class="pais">'+esc(c.pais)+'</span><h3>'+esc(c.n)+'</h3><p>'+esc(fechas)+(noches?' · '+noches+' noches':'')+'</p><p>'+esc(c.lema)+'</p></div></a>'}).join("")+'</div></div>';
+ h+='<div class="sec"><h2>Accesos rápidos</h2><div class="quick"><a href="#ruta">'+PIN+'Ruta completa</a><a href="#traslados">'+PIN+'Traslados</a><a href="#conversor">'+PIN+'Conversor</a><a href="#checklist">'+PIN+'Checklist</a></div></div>';
+ return h;
+}
+let dTab="esencial",fTipo="Todos",fq="";
+function vDest(id){
+ const c=cityOf(id);if(!c)return vInicio();
+ const days=daysOf(c),hs=hospOf(c),ss=SIGHTS.filter(s=>s.c===id);
+ const rs=D.comer.filter(r=>c.r.includes(r.ciudad));
+ const td=days.find(d=>d.k===todayK);const nextDay=days.find(d=>d.date>=new Date(now.getFullYear(),now.getMonth(),now.getDate()))||days[0];
+ let h='<div class="hero">'+img(cImg(c),c.n).replace('class="ph ','class="ph " style="position:absolute;inset:0" ')+'<div class="ov"><span class="badge" style="background:#0007;color:#fff;align-self:flex-start;margin-bottom:auto">'+esc(c.pais)+'</span><h1>'+esc(c.n)+'</h1><p>'+esc(hs.map(x=>x.fechas).join(" y "))+' · '+esc(c.lema)+'</p></div></div>';
+ const tabs=[["esencial","Lo esencial"],["ruta","Ruta"],["ver","Qué ver"],["comer","Dónde comer"],["mapa","Mapa"],["hotel","Hotel"],["tours","Tours"],["compras","Compras"],["fotos","Fotos"],["calles","Calles"]];
+ h+='<div class="chipbar">'+tabs.map(t=>'<button class="chip" data-go="'+t[0]+'">'+t[1]+'</button>').join("")+'</div>';
+ // esencial
+ const dd=td||nextDay;
+ h+='<div class="sec" id="s-esencial"><h2>Lo esencial</h2><div class="ess">';
+ if(dd)h+='<div class="card today"><div class="mut">'+(td?"Hoy":"Primer día aquí")+' · '+esc(fmt(dd.date))+'</div><h3>'+esc(segs(dd.ciudad).join(" → "))+'</h3><div>'+linkify(dd.tour||"Día de viaje")+'</div>'+(keyTimes(dd).length?'<ul class="times" style="margin-top:10px">'+keyTimes(dd).slice(0,4).map(x=>'<li><b>'+esc(x[0])+'</b><span>'+esc(x[1].slice(0,120))+(x[1].length>120?"…":"")+'</span></li>').join("")+'</ul>':'')+'</div>';
+ hs.forEach(x=>{const hi=hotelInfo(x);h+='<div class="card"><div class="mut">Hotel · '+esc(x.fechas)+'</div><h3>'+esc(hotelName(x))+'</h3><div class="mut">'+esc(hotelAddr(x))+'</div><dl class="kv"><dt>Reserva</dt><dd>'+esc(hi.code||"Falta el número")+(hi.pin?" · PIN "+esc(hi.pin):"")+'</dd><dt>Pago</dt><dd><span class="badge '+hi.st[1]+'">'+hi.st[0]+'</span></dd></dl><a class="btn" href="'+esc(maps(hotelName(x)+" "+x.ciudad))+'" target="_blank" rel="noopener">'+PIN+'Cómo llegar</a></div>'});
+ const tr=D.vuelos.filter(v=>v.d&&days.some(d=>d.k===key(v.d))&&c.m.some(m=>(v["sale de"]+" "+v.trayecto.split("→")[0]).includes(m)||m==="Railay"&&/Railay/.test(v.trayecto.split("→")[0])||m==="Bangkok"&&/Bangkok/.test(v.trayecto.split("→")[0])));
+ if(tr.length){const v=tr[tr.length-1];h+='<div class="card"><div class="mut">Próxima salida · '+esc(v.fecha)+'</div><h3>'+esc(v.trayecto)+'</h3><div><b>'+esc(v["hora salida"])+'</b> desde '+esc(v["sale de"])+'</div><div class="mut">'+esc(v.notas)+'</div></div>'}
+ h+='</div></div>';
+ h+='<div class="sec" id="s-ruta"><h2>Ruta día a día <small>'+days.length+' días</small></h2>'+days.map(d=>dayHTML(d,d.k===todayK)).join("")+'</div>';
+ h+='<div class="sec" id="s-ver"><h2>Qué ver <small>toca una foto para saber más</small></h2>'+sightsByZone(ss)+'</div>';
+ const types=["Todos","Restaurante","Callejera","Café","Dulces","Bar"];const tmap=r=>/pastel|helad|panad|chocol/i.test(r.tipo)?"Dulces":/callejera|mercado/i.test(r.tipo)?"Callejera":r.tipo;
+ const shown=rs.filter(r=>(fTipo==="Todos"||tmap(r)===fTipo)&&(!fq||(r.nombre+" "+r.esp+" "+r.pedir+" "+r.zona).toLowerCase().includes(fq.toLowerCase())));
+ h+='<div class="sec" id="s-comer"><h2>Dónde comer <small>'+shown.length+' de '+rs.length+' · por zonas</small></h2><input id="fq" type="search" placeholder="Buscar: khao soi, mango, café…" value="'+esc(fq)+'"><div class="row" style="margin:8px 0 4px">'+types.map(t=>'<button class="chip'+(t===fTipo?" on":"")+'" data-ft="'+t+'">'+t+'</button>').join("")+'</div>'+(shown.length?restByZone(shown):'<p class="empty">Nada con ese filtro.</p>')+'</div>';
+ h+='<div class="sec" id="s-mapa"><h2>Mapa <small>esquema de los sitios</small></h2>'+mapHTML(c,ss)+'</div>';
+ h+='<div class="sec" id="s-hotel"><h2>Hotel</h2>'+hs.map(hotelCard).join("")+'</div>';
+ const ts=TOURS.filter(t=>t.c===id);
+ h+='<div class="sec" id="s-tours"><h2>Tours y entradas</h2><div class="card">'+(ts.length?ts.map(tourRow).join(""):'<p class="empty">No hay tours programados aquí.</p>')+'</div></div>';
+ h+='<div class="sec" id="s-compras"><h2>Dónde y qué comprar</h2><div class="card">'+(COMPRAS[id]||[]).map(x=>'<div class="rest"><div class="hd"><b>'+esc(x[0])+'</b><a class="ml" href="'+esc(x[3]||(x[2]?mapsG(x[2]):maps(x[0]+" "+cityOf(id).n)))+'" target="_blank" rel="noopener">Maps</a></div><div>'+esc(x[1])+'</div></div>').join("")+'</div></div>';
+ h+='<div class="sec" id="s-fotos"><h2>Dónde hacer las mejores fotos</h2><div class="card">'+(PHOTOS[id]||[]).map(x=>'<div class="rest"><div class="hd"><b>'+linkify(x[0])+'</b></div><div>'+esc(x[1])+'</div></div>').join("")+'</div></div>';
+ h+='<div class="sec" id="s-calles"><h2>Calles con encanto</h2><div class="card">'+(STREETS[id]||[]).map(x=>'<div class="rest"><div class="hd"><b>'+esc(x[0])+'</b><a class="ml" href="'+esc(x[3]||(x[2]?mapsG(x[2]):maps(x[0]+" "+cityOf(id).n)))+'" target="_blank" rel="noopener">Maps</a></div><div>'+esc(x[1])+'</div></div>').join("")+'</div></div>';
+ return h;
+}
+function hotelCard(x){const hi=hotelInfo(x);return '<div class="card"><h3>'+esc(hotelName(x))+'</h3><div class="mut">'+esc(x.ciudad+" · "+x.fechas+" · "+x.noches+" noches")+'</div><dl class="kv"><dt>Dirección</dt><dd>'+esc(hotelAddr(x)||"–")+'</dd><dt>Reservado en</dt><dd>'+esc(x["canal de reserva"]||"–")+'</dd><dt>Nº de reserva</dt><dd>'+esc(hi.code||"Falta añadirlo en la planilla")+(hi.pin?" · PIN "+esc(hi.pin):"")+'</dd><dt>Precio</dt><dd>'+esc(x["precio total"]||"–")+'</dd><dt>Pago</dt><dd><span class="badge '+hi.st[1]+'">'+hi.st[0]+'</span>'+(x["quién pagó"]?' · '+esc(x["quién pagó"]):'')+'</dd></dl>'+(x.transporte?'<div class="tx">'+esc(x.transporte)+'</div>':'')+(x.notas?'<details style="margin-top:8px"><summary class="ml" style="cursor:pointer">Notas de la reserva</summary><div class="tx">'+esc(x.notas)+'</div></details>':'')+'<div class="row"><a class="btn" href="'+esc(maps(hotelName(x)+" "+x.ciudad))+'" target="_blank" rel="noopener">'+PIN+'Abrir en Google Maps</a></div></div>'}
+function tourRow(t){const st=tourStatus(t);const d=new Date(2027,Math.floor(t.k/100),t.k%100);return '<div class="li"><span class="dt">'+dm(d)+'</span><div><b>'+esc(t.n)+'</b> <span class="badge '+st[1]+'">'+st[0]+'</span><div class="mut">'+esc(t.t+" · "+t.how)+'</div></div></div>'}
+function mapHTML(c,ss){
+ const near=ss.filter(s=>s.g&&Math.hypot(s.g[0]-c.g[0],(s.g[1]-c.g[1])*Math.cos(c.g[0]*Math.PI/180))<0.22);
+ const far=ss.filter(s=>s.g&&!near.includes(s));
+ const st=(STREETS[c.id]||[]).filter(x=>x[2]);
+ if(!near.length)return '<p class="empty">Sin coordenadas para esta zona.</p>';
+ return '<div class="map" id="map" data-c="'+c.id+'"><svg></svg></div><div class="legend">'+near.map((s,i)=>'<button data-s="'+s.id+'"><b>'+(i+1)+'</b>'+esc(s.n)+'</button>').join("")+'</div>'+(far.length?'<p class="mut" style="margin-top:10px">Excursiones fuera del mapa: '+far.map(s=>'<button class="slink" data-s="'+s.id+'">'+esc(s.n)+'</button>').join(", ")+'.</p>':'')+'<p class="mut">Los puntos rojos son lo que hay que ver; los verdes, calles con encanto. Es un esquema, no un plano a escala exacta.</p><div class="row"><a class="btn" href="#mapa">'+PIN+'Google Maps del viaje</a></div>';
+}
+function drawMap(){
+ const box=$("#map");if(!box)return;const c=cityOf(box.dataset.c);const svg=box.querySelector("svg");
+ const ss=SIGHTS.filter(s=>s.c===c.id&&s.g&&Math.hypot(s.g[0]-c.g[0],(s.g[1]-c.g[1])*Math.cos(c.g[0]*Math.PI/180))<0.22);
+ const st=(STREETS[c.id]||[]).filter(x=>x[2]);
+ const all=ss.map(s=>s.g).concat(st.map(x=>x[2]));
+ const W=box.clientWidth,H=box.clientHeight,pad=34,cos=Math.cos(c.g[0]*Math.PI/180);
+ let x0=Math.min(...all.map(g=>g[1]*cos)),x1=Math.max(...all.map(g=>g[1]*cos)),y0=Math.min(...all.map(g=>g[0])),y1=Math.max(...all.map(g=>g[0]));
+ const sc=Math.min((W-2*pad)/Math.max(x1-x0,.004),(H-2*pad)/Math.max(y1-y0,.004));
+ const ox=(W-(x1-x0)*sc)/2,oy=(H-(y1-y0)*sc)/2;
+ const P=g=>[ox+(g[1]*cos-x0)*sc,H-(oy+(g[0]-y0)*sc)];
+ let o='<defs><pattern id="gr" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="currentColor" stroke-opacity=".08"/></pattern></defs><rect width="100%" height="100%" fill="url(#gr)" style="color:var(--ink)"/>';
+ st.forEach(x=>{const [a,b]=P(x[2]);o+='<circle cx="'+a+'" cy="'+b+'" r="6" fill="var(--moss)" stroke="#fff" stroke-width="1.5"><title>'+esc(x[0])+'</title></circle>'});
+ ss.forEach((s,i)=>{const [a,b]=P(s.g);o+='<g data-s="'+s.id+'" style="cursor:pointer"><circle cx="'+a+'" cy="'+b+'" r="11" fill="var(--lat)" stroke="#fff" stroke-width="2"/><text x="'+a+'" y="'+(b+4)+'" text-anchor="middle" style="fill:#fff;stroke:none;font-size:11px">'+(i+1)+'</text></g>'});
+ svg.innerHTML=o;
+}
+function vRuta(){
+ let h='<div class="ptitle"><h1>Ruta completa</h1><p>Toca un día para ver todo lo programado. Los nombres subrayados abren la historia y lo que hay que saber de cada sitio.</p></div>';
+ let last="";
+ D.days.forEach((d,i)=>{const c=CITIES.find(c=>segs(d.ciudad).slice(-1).some(s=>c.m.includes(s)));const nm=c?c.n:(i===0?"Salida desde Barcelona":"Vuelta a casa");if(nm!==last){h+='<div class="zone" style="font-size:18px">'+esc(nm)+'</div>';last=nm}h+=dayHTML(d,d.k===todayK)});
+ return h;
+}
+function vHosp(){
+ const tot=D.hosp.reduce((a,x)=>a+(parseFloat(String(x["precio total"]).replace(/[^\d.]/g,""))||0),0);
+ return '<div class="ptitle"><h1>Hospedaje</h1><p>'+D.hosp.length+' alojamientos · '+D.hosp.reduce((a,x)=>a+(+x.noches||0),0)+' noches · unos '+tot.toLocaleString("es-ES",{maximumFractionDigits:0})+' € en total.</p></div>'+D.hosp.map(hotelCard).join("");
+}
+function vTras(){
+ return '<div class="ptitle"><h1>Traslados</h1><p>Vuelos, ferris, barcos y buses en el orden del viaje.</p></div><div class="card">'+D.vuelos.map(v=>'<div class="li"><span class="dt">'+esc(v.fecha)+'<br><span class="mut">'+esc(v["día"]||"")+'</span></span><div><b style="font:500 17px Prompt">'+esc(v.trayecto)+'</b> <span class="badge '+(v.estado==="Comprado"?"b-ok":"b-no")+'">'+esc(v.estado)+'</span><dl class="kv"><dt>Tipo</dt><dd>'+esc([v.tipo,v["compañía"],v["nº vuelo / bus"]].filter(Boolean).join(" · "))+'</dd><dt>Sale</dt><dd>'+esc((v["hora salida"]||"–")+" · "+(v["sale de"]||""))+'</dd><dt>Llega</dt><dd>'+esc((v["hora llegada"]||"–")+" · "+(v["llega a"]||""))+'</dd>'+(v["nº de reserva"]?'<dt>Reserva</dt><dd>'+esc(v["nº de reserva"])+'</dd>':'')+(v["comprado en"]||v["canal de reserva"]?'<dt>Comprado en</dt><dd>'+esc(v["comprado en"]||v["canal de reserva"])+'</dd>':'')+(v["precio (€)"]?'<dt>Precio</dt><dd>'+esc(v["precio (€)"])+'</dd>':'')+(v.incluye?'<dt>Incluye</dt><dd style="font-weight:400">'+esc(v.incluye)+'</dd>':'')+'</dl>'+(v.notas?'<div class="tx"><b>Precauciones:</b> '+esc(v.notas)+'</div>':'')+'</div></div>').join("")+'</div>';
+}
+function vBuro(){
+ const g={};D.pend.filter(p=>/Documentos|Salud|Dinero/.test(p["categoría"])).forEach(p=>(g[p["categoría"]]=g[p["categoría"]]||[]).push(p));
+ return '<div class="ptitle"><h1>Burocracia</h1><p>Visados, vacunas, seguro y dinero, según la pestaña «Pendiente» de la planilla.</p></div>'+Object.keys(g).map(k=>'<div class="sec"><h2>'+esc(k)+'</h2>'+g[k].map(p=>{const dn=isDone(pid(p),/true/i.test(p.hecho));return '<div class="card"><div class="hd" style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><h3 style="font-size:17px">'+esc(p.tarea)+'</h3><span class="badge '+(dn?"b-ok":"b-no")+'">'+(dn?"Hecho":"Pendiente")+'</span></div>'+(p["cuándo"]||p["dónde / cómo"]?'<dl class="kv"><dt>Cuándo</dt><dd>'+esc(p["cuándo"]||"–")+'</dd><dt>Dónde</dt><dd>'+esc(p["dónde / cómo"]||"–")+'</dd></dl>':'')+(p.notas?'<div class="tx">'+esc(p.notas)+'</div>':'')+'</div>'}).join("")+'</div>').join("")+'<p class="mut">Marca lo que vayáis haciendo en el <a href="#checklist">checklist</a>.</p>';
+}
+function vTours(){
+ return '<div class="ptitle"><h1>Tours y entradas</h1><p>Entradas a templos, tours en barco y excursiones, por fecha. Se marcan como reservados desde el checklist.</p></div><div class="card">'+TOURS.slice().sort((a,b)=>a.k-b.k).map(t=>tourRow(Object.assign({},t,{n:t.n+" · "+cityOf(t.c).n}))).join("")+'</div><div class="card pend"><b>Free walking tour y city tour</b><div class="mut">No hay ninguno en la planilla todavía. Si queréis uno, añadidlo a la ruta y aparecerá aquí.</div></div>';
+}
+function vLugares(){
+ return '<div class="ptitle"><h1>Lugares y comida por zonas</h1><p>Todo lo que hay que ver y dónde comer, ciudad por ciudad y barrio por barrio.</p></div>'+CITIES.map(c=>'<div class="sec"><h2>'+esc(c.n)+' <a class="ml" href="#d-'+c.id+'">Abrir destino</a></h2>'+sightsByZone(SIGHTS.filter(s=>s.c===c.id))+'<details style="margin-top:12px"><summary class="btn alt" style="list-style:none">Dónde comer en '+esc(c.n)+' ('+D.comer.filter(r=>c.r.includes(r.ciudad)).length+')</summary>'+restByZone(D.comer.filter(r=>c.r.includes(r.ciudad)))+'</details></div>').join("");
+}
+let rates=Object.assign({THB:38,KHR:4600,USD:1.16},LS.get("tl_rates",{}));let dir="EUR";let curr="THB";
+const nf=(n,d=2)=>n.toLocaleString("es-ES",{maximumFractionDigits:d,minimumFractionDigits:d});
+function vConv(){
+ return '<div class="ptitle"><h1>Conversor</h1><p>Euro a baht tailandés y riel camboyano (en Camboya también se usa mucho el dólar).</p></div><div class="card"><div class="swap"><button class="chip'+(dir==="EUR"?" on":"")+'" data-dir="EUR">De euros</button><button class="chip'+(dir==="LOC"?" on":"")+'" data-dir="LOC">A euros</button></div><div class="conv"><input id="amt" type="number" inputmode="decimal" value="'+(dir==="EUR"?20:500)+'" aria-label="Cantidad"><select id="cur" aria-label="Moneda"><option value="THB"'+(curr==="THB"?" selected":"")+'>Baht ฿</option><option value="KHR"'+(curr==="KHR"?" selected":"")+'>Riel ៛</option><option value="USD"'+(curr==="USD"?" selected":"")+'>Dólar $</option></select></div><div class="res" id="res"></div><div class="mut" id="resx"></div><div class="qt" id="qt"></div></div><div class="card"><h3>Tipos de cambio</h3><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px"><label class="mut">฿ por 1 €<input id="rTHB" type="number" step="0.01" value="'+rates.THB+'"></label><label class="mut">៛ por 1 €<input id="rKHR" type="number" step="1" value="'+rates.KHR+'"></label><label class="mut">$ por 1 €<input id="rUSD" type="number" step="0.01" value="'+rates.USD+'"></label></div><p class="mut">Valores aproximados: ponedlos al día al llegar (SuperRich publica los suyos).</p></div>';
+}
+function conv(){const a=parseFloat($("#amt")?.value)||0;const r=rates[curr];const sym={THB:"฿",KHR:"៛",USD:"$"}[curr];
+ if(dir==="EUR"){$("#res").textContent=nf(a*r,curr==="KHR"?0:2)+" "+sym;$("#resx").textContent=nf(a)+" € · 1 € = "+nf(r,curr==="USD"?2:0)+" "+curr;$("#qt").innerHTML=[5,20,50].map(v=>'<div>'+v+' €<b>'+nf(v*r,0)+' '+sym+'</b></div>').join("")}
+ else{$("#res").textContent=nf(a/r)+" €";$("#resx").textContent=nf(a,0)+" "+curr+" · 1 € = "+nf(r,curr==="USD"?2:0)+" "+curr;$("#qt").innerHTML=({THB:[100,500,1000],KHR:[4000,10000,40000],USD:[1,5,20]})[curr].map(v=>'<div>'+nf(v,0)+' '+sym+'<b>'+nf(v/r)+' €</b></div>').join("")}}
+function vCheck(){
+ const items=D.pend.filter(p=>/Documentos|Salud|Dinero/.test(p["categoría"])).map(p=>[pid(p),p.tarea,p["cuándo"],/true/i.test(p.hecho),p["categoría"]]).concat(RESERVAS.map(r=>[r[0],r[1],r[2],false,"Reservas"]));
+ const ex=extras.filter(e=>e.list!=="maleta");const n=items.length+ex.length,d=items.filter(i=>isDone(i[0],i[3])).length+ex.filter(e=>e.done).length;
+ const g={};items.forEach(i=>(g[i[4]]=g[i[4]]||[]).push(i));
+ return '<div class="ptitle"><h1>Checklist pre viaje</h1><p>'+d+' de '+n+' hechas.'+(db?' Se guarda para todos los que abran esta página.':' Se guarda en este navegador.')+'</p></div><div class="prog"><i style="width:'+(n?d/n*100:0)+'%"></i></div>'+Object.keys(g).map(k=>'<div class="card"><h3>'+esc(k)+'</h3>'+g[k].map(i=>ckRow(i[0],i[1],i[2],isDone(i[0],i[3]))).join("")+'</div>').join("")+'<div class="card"><h3>Vuestras tareas</h3>'+(extras.filter(e=>e.list!=="maleta").length?extras.filter(e=>e.list!=="maleta").map(e=>ckRow("x:"+e.id,e.text,"",e.done,true)).join(""):'<p class="empty">Añadid lo que falte.</p>')+'<form class="add" id="addf"><input placeholder="Nueva tarea" aria-label="Nueva tarea"><button class="btn">Añadir</button></form></div>';
+}
+function vMaleta(){
+ const all=MALETA.flatMap(([g,it])=>it.map(i=>"m:"+slugM(i[0])));const mine=extras.filter(e=>e.list==="maleta");
+ const n=all.length+mine.length,d=all.filter(id=>isDone(id)).length+mine.filter(e=>e.done).length;
+ return '<div class="ptitle"><h1>Maleta</h1><p>'+d+' de '+n+' en la mochila. Cantidades para 24 días con calor (32–36 °C) y lavandería una vez por semana: hay por kilos en todas partes.</p></div><div class="prog"><i style="width:'+(n?d/n*100:0)+'%"></i></div>'+
+ '<div class="card note"><b>Con una mochila grande facturada y una pequeña de mano cada uno.</b> En la de mano: pasaportes, medicinas, power bank, cargadores, un bañador y una camiseta de recambio.</div>'+
+ MALETA.map(([g,it])=>'<div class="card"><h3>'+esc(g)+'</h3>'+it.map(i=>ckRow("m:"+slugM(i[0]),i[0]+(i[1]?" · "+i[1]:""),i[2],isDone("m:"+slugM(i[0])))).join("")+'</div>').join("")+
+ '<div class="card"><h3>Vuestras cosas</h3>'+(mine.length?mine.map(e=>ckRow("x:"+e.id,e.text,"",e.done,true)).join(""):'<p class="empty">Añadid lo que falte.</p>')+'<form class="add" id="addm"><input placeholder="Algo más para la maleta" aria-label="Algo más para la maleta"><button class="btn">Añadir</button></form></div>'+
+ '<p class="mut">Basado en guías de viaje para Tailandia y Camboya (G Adventures, Intrepid, Bucketlistly) y en vuestra hoja.</p>';
+}
+const slugM=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").slice(0,50);
+function vMapa(){
+ const link=cfg.mymaps&&/^https:\/\/(www\.)?google\.[a-z.]+\/maps\/d\//.test(cfg.mymaps)?cfg.mymaps.replace("/maps/d/edit?","/maps/d/viewer?").replace(/&ll=[^&]*/,"").replace(/&z=[^&]*/,""):null;
+ let h='<div class="ptitle"><h1>Google Maps del viaje</h1><p>Todos los puntos del viaje en un solo mapa de Google.</p></div>';
+ h+=link?'<div class="card"><h3>Vuestro mapa</h3><p>El mapa con todos los puntos ya está enlazado.</p><a class="btn" href="'+esc(link)+'" target="_blank" rel="noopener">'+PIN+'Abrir el mapa completo</a></div>':
+  '<div class="card pend"><h3>Crear el mapa (una vez, 2 minutos)</h3><ol style="padding-left:20px;margin:8px 0"><li>Descarga el archivo con todos los puntos.</li><li>Abre <a href="https://www.google.com/maps/d/" target="_blank" rel="noopener">mymaps.google.com</a>, crea un mapa nuevo y pulsa «Importar» con ese archivo.</li><li>Copia el enlace del mapa (Compartir) y pégalo abajo. Desde entonces se abre con un toque, también en la app de Google Maps del móvil.</li></ol><div class="row"><button class="btn" id="kml">Descargar los puntos (KML)</button><button class="btn" id="csv" data-m="geo">Capa 1: lugares y calles (CSV)</button><button class="btn" id="csv2" data-m="dir">Capa 2: restaurantes, compras y hoteles (CSV)</button></div><p class="mut">Importa cada CSV en una capa distinta. Capa 1: marca «Latitud» y «Longitud». Capa 2: marca solo «Direccion». En las dos, «Nombre» como título. Después, en «Estilo», agrupa por «Categoria».</p><div class="add"><input id="mm" placeholder="https://www.google.com/maps/d/…" aria-label="Enlace de My Maps"><button class="btn" id="mmsave">Guardar</button></div><p class="mut" id="kmlmsg"></p></div>';
+ h+=CITIES.map(c=>'<div class="sec"><h2>'+esc(c.n)+'</h2><div class="card">'+SIGHTS.filter(s=>s.c===c.id).map(s=>'<div class="rest"><div class="hd"><b>'+esc(s.n)+'</b><a class="ml" href="'+esc(s.g?mapsG(s.g):maps(s.n+" "+c.n))+'" target="_blank" rel="noopener">Abrir en Maps</a></div><div class="mut">'+esc(s.z)+'</div></div>').join("")+hospOf(c).map(x=>'<div class="rest"><div class="hd"><b>Hotel: '+esc(hotelName(x))+'</b><a class="ml" href="'+esc(maps(hotelName(x)+" "+x.ciudad))+'" target="_blank" rel="noopener">Abrir en Maps</a></div></div>').join("")+'</div></div>').join("");
+ return h;
+}
+function csvPlaces(mode){
+ const q=v=>'"'+String(v??"").replace(/"/g,'""').replace(/\s+/g," ").trim()+'"';
+ const PL={"Phi Phi":"Koh Phi Phi, Krabi","Railay":"Railay, Krabi","Ao Nang":"Ao Nang, Krabi"};
+ const CP={bkk:"Bangkok",sr:"Siem Reap",pp:"Koh Phi Phi, Krabi",kr:"Krabi",cm:"Chiang Mai",cr:"Chiang Rai"};
+ const ctry=c=>/siem reap|phnom penh|camboya|^sr$/i.test(c)?"Camboya":"Tailandia";
+ const SHOP={"Pratunam y Platinum":"Platinum Fashion Mall","Té camboyano":"Senteurs d'Angkor","Bo Sang y San Kamphaeng":"Bo Sang Umbrella Village","Warorot y Ton Lam Yai":"Warorot Market","Night Bazaar":"Chiang Rai Night Bazaar","SuperRich":"SuperRich Thailand Ratchadamri","Old Market":"Psar Chas Old Market","Sunday Walking Street":"Wua Lai Sunday Walking Street"};
+ const SKIP=/^(7-Eleven|Café camboyano|Presupuesto)/;
+ const nm=v=>String(v||"").replace(/\s*\(.*?\)\s*/g," ").trim();
+ const rows=[];
+ CITIES.forEach(c=>{
+  SIGHTS.filter(x=>x.c===c.id).forEach(x=>rows.push([x.n,x.g?x.g[0]+", "+x.g[1]:nm(x.n)+", "+CP[c.id]+", "+ctry(c.id),"Lugar turístico",c.n,x.z,x.s,"","",""]));
+  (STREETS[c.id]||[]).forEach(x=>rows.push([x[0],x[2]?x[2][0]+", "+x[2][1]:nm(x[0])+", "+CP[c.id]+", "+ctry(c.id),"Calle",c.n,"",x[1],"","",""]));
+  (COMPRAS[c.id]||[]).filter(x=>!SKIP.test(x[0])).forEach(x=>rows.push([x[0],x[2]?x[2][0]+", "+x[2][1]:(SHOP[x[0]]||nm(x[0]))+", "+CP[c.id]+", "+ctry(c.id),"Compras",c.n,"",x[1],"","",""]));
+ });
+ D.comer.forEach(r=>rows.push([r.nombre,nm(r.nombre)+", "+(PL[r.ciudad]||r.ciudad)+", "+ctry(r.ciudad),"Restaurante",r.ciudad,r.zona,[r.tipo,r.pedir,r.precio].filter(Boolean).join(" · "),r.dia,r.hor,r.notas]));
+ D.hosp.forEach(h=>rows.push([hotelName(h),hotelName(h)+", "+(PL[h.ciudad]||h.ciudad)+", "+ctry(h.ciudad),"Hotel",h.ciudad,"","",h.fechas,"",""]));
+ const GEO=/^-?\d+\.\d+, -?\d+\.\d+$/;
+ if(mode==="geo")return ["Nombre,Latitud,Longitud,Categoria,Ciudad,Zona,Detalle,Dia,Horario,Notas"].concat(rows.filter(r=>GEO.test(r[1])).map(r=>{const g=r[1].split(", ");return [r[0],g[0],g[1]].concat(r.slice(2)).map(q).join(",")})).join("\r\n");
+ return ["Nombre,Direccion,Categoria,Ciudad,Zona,Detalle,Dia,Horario,Notas"].concat(rows.filter(r=>!GEO.test(r[1])).map(r=>r.map(q).join(","))).join("\r\n");
+}
+function kml(){
+ const x=s=>String(s).replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]));
+ let o='<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>J&amp;P Tailandia y Camboya 2027</name>';
+ CITIES.forEach(c=>{o+='<Folder><name>'+x(c.n)+'</name>';SIGHTS.filter(s=>s.c===c.id&&s.g).forEach(s=>{o+='<Placemark><name>'+x(s.n)+'</name><description>'+x(s.z+". "+s.s)+'</description><Point><coordinates>'+s.g[1]+','+s.g[0]+',0</coordinates></Point></Placemark>'});(STREETS[c.id]||[]).filter(st=>st[2]).forEach(st=>{o+='<Placemark><name>'+x(st[0])+'</name><description>'+x(st[1])+'</description><Point><coordinates>'+st[2][1]+','+st[2][0]+',0</coordinates></Point></Placemark>'});o+='</Folder>'});
+ return o+'</Document></kml>';
+}
+function pop(id){
+ const s=SIGHTS.find(x=>x.id===id);if(!s)return;const c=cityOf(s.c);const im=sImg(s);const m=IMGMETA[im];
+ $("#pop").innerHTML='<div class="pcard" role="dialog" aria-modal="true" aria-label="'+esc(s.n)+'"><div style="position:relative">'+img(im,s.n)+'<button class="pclose" data-close aria-label="Cerrar">×</button></div><div class="b"><div class="mut">'+esc(c.n+" · "+s.z)+'</div><h3>'+esc(s.n)+'</h3>'+(s.h?'<div class="lbl">Historia y curiosidades</div><div>'+esc(s.h)+'</div>':'')+(s.s?'<div class="lbl">Qué hay que saber</div><div>'+esc(s.s)+'</div>':'')+'<div class="row"><a class="btn" href="'+esc(s.url||(s.g?mapsG(s.g):maps(s.n+" "+c.n)))+'" target="_blank" rel="noopener">'+PIN+'Google Maps</a></div>'+(m&&IMGS[im]?'<p class="credit">Foto: <a href="https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(m)+'" target="_blank" rel="noopener">Wikimedia Commons</a> (ver autor y licencia)</p>':'')+'</div></div>';
+ $("#pop").hidden=false;$("#pop .pclose").focus();
+}
+
+/* ---------- router ---------- */
+let cur="inicio";
+function route(keepScroll){
+ const hsh=(location.hash||"#inicio").slice(1)||"inicio";const changed=hsh!==cur;cur=hsh;
+ const y=scrollY;let h;
+ if(hsh.startsWith("d-"))h=vDest(hsh.slice(2));
+ else h=({ruta:vRuta,hospedaje:vHosp,traslados:vTras,burocracia:vBuro,tours:vTours,lugares:vLugares,conversor:vConv,checklist:vCheck,maleta:vMaleta,mapa:vMapa}[hsh]||vInicio)();
+ if(hsh!=="inicio")h='<a class="backlink" href="#inicio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Volver al inicio</a>'+h;
+ $("#view").innerHTML=h+'<footer>Datos de la planilla del viaje'+(liveAt?' (leída el '+new Date(liveAt).toLocaleString("es-ES",{day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"})+')':' (copia del 2 de diciembre; pulsa ↻ para leerla en vivo)')+'. Fotos de Wikimedia Commons. Historia y consejos de los sitios: texto de referencia, conviene confirmar horarios y precios.<span id="st"></span></footer>';
+ document.querySelectorAll("#drawer a").forEach(a=>a.classList.toggle("on",a.dataset.r===hsh));
+ if(hsh==="conversor")conv();
+ drawMap();
+ if(changed&&!keepScroll)scrollTo(0,0);else scrollTo(0,y);
+}
+addEventListener("hashchange",()=>{closeDrawer();route()});
+let mapRO=new ResizeObserver(()=>drawMap());mapRO.observe(document.body);
+function openDrawer(){$("#drawer").classList.add("open");$("#scrim").hidden=false}
+function closeDrawer(){$("#drawer").classList.remove("open");$("#scrim").hidden=true}
+$("#ham").onclick=openDrawer;$("#scrim").onclick=closeDrawer;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDrawer();$("#pop").hidden=true}});
+document.addEventListener("click",async e=>{
+ const t=e.target.closest("[data-s],[data-go],[data-ft],[data-dir],[data-del],[data-close],#kml,#csv,#csv2,#mmsave");
+ if(e.target.id==="pop"){$("#pop").hidden=true;return}
+ if(!t)return;
+ if(t.dataset.close!==undefined){$("#pop").hidden=true}
+ else if(t.dataset.s){e.preventDefault();pop(t.dataset.s)}
+ else if(t.dataset.go){const el=$("#s-"+t.dataset.go);if(el)el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});document.querySelectorAll(".chipbar .chip").forEach(c=>c.classList.toggle("on",c===t))}
+ else if(t.dataset.ft){fTipo=t.dataset.ft;route(true)}
+ else if(t.dataset.dir){dir=t.dataset.dir;route(true)}
+ else if(t.dataset.del){e.preventDefault();delExtra(t.dataset.del.slice(2))}
+ else if(t.id==="csv"||t.id==="csv2"){const md=t.dataset.m;const dl={save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:filename.endsWith(".csv")?"text/csv;charset=utf-8":"application/vnd.google-earth.kml+xml"}));const a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};const msg=$("#kmlmsg");if(!dl){msg.textContent="Este visor no permite descargar archivos. Pídele a Claude el archivo CSV.";return}try{await dl.save({filename:md==="geo"?"JP-capa1-lugares-2027.csv":"JP-capa2-restaurantes-2027.csv",data:csvPlaces(md)});msg.textContent="Archivo descargado."}catch(err){msg.textContent="No se descargó el archivo."}}
+ else if(t.id==="kml"){const dl={save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:filename.endsWith(".csv")?"text/csv;charset=utf-8":"application/vnd.google-earth.kml+xml"}));const a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}};const msg=$("#kmlmsg");if(!dl){msg.textContent="Este visor no permite descargar archivos. Pídele a Claude el archivo KML.";return}try{await dl.save({filename:"JP-Tailandia-Camboya-2027.kml",data:kml()});msg.textContent="Archivo descargado."}catch(err){msg.textContent="No se descargó el archivo."}}
+ else if(t.id==="mmsave"){const v=$("#mm").value.trim();if(!/^https:\/\/(www\.)?google\.[a-z.]+\/maps\/d\//.test(v)){$("#kmlmsg").textContent="El enlace tiene que empezar por https://www.google.com/maps/d/";return}cfg={mymaps:v};LS.set("tl2_cfg",cfg);if(db)try{await db.doc("config/main").set(cfg)}catch(err){}route(true)}
+});
+document.addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.ck)setCheck(t.dataset.ck,t.checked);if(t.id==="cur"){curr=t.value;conv()}if(/^r(THB|KHR|USD)$/.test(t.id)){const v=parseFloat(t.value);if(v>0){rates[t.id.slice(1)]=v;LS.set("tl_rates",rates);conv()}}});
+document.addEventListener("input",e=>{if(e.target.id==="amt")conv();if(e.target.id==="fq"){fq=e.target.value;const p=e.target.selectionStart;route(true);const n=$("#fq");n.focus();try{n.setSelectionRange(p,p)}catch(x){}}});
+document.addEventListener("submit",e=>{e.preventDefault();if(e.target.id==="addf"||e.target.id==="addm"){const v=e.target.querySelector("input").value.trim();if(v)addExtra(v,e.target.id==="addm"?"maleta":null)}});
+
+/* ---------- live sheet (web: hoja publicada en CSV) ---------- */
+const PUB="https://docs.google.com/spreadsheets/d/e/2PACX-1vTqp0Zi341Rm1BHx9gHHgNUsfAWAyAeDGCPXWbQbBRLnaPve4zOaT7Do3pII9NkvOLXSC4fWAUVN-by/pub";
+const GID={ruta:[777002,60,9],hosp:[446230449,30,12],vuelos:[1877874792,40,21],comer:[777001,300,14],pend:[1643784150,80,6],lugares:[777020,500,10],playas:[2127686804,100,4]};
+const got={};
+function note(t){const s=$("#st");if(s)s.textContent=" "+t}
+let reT=null;function rerender(){clearTimeout(reT);reT=setTimeout(()=>{build();route(true)},120)}
+function parseCSV(t){const out=[];let row=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=""}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);out.push(row);row=[];f=""}else f+=c}if(f!==""||row.length){row.push(f);out.push(row)}return out.map(r=>{while(r.length&&r[r.length-1]==="")r.pop();return r})}
+let loading=false;
+async function loadAll(force){if(!PUB||loading)return;loading=true;if(force)note("Leyendo la planilla…");let ok=0;
+ await Promise.all(Object.keys(GID).map(async k=>{const [g,nr,nc]=GID[k];try{const r=await fetch(PUB+(PUB.includes("?")?"&":"?")+"gid="+g+"&single=true&output=csv"+(force?"&_="+Date.now():""),{cache:force?"no-store":"default"});if(!r.ok)throw 0;const v=parseCSV(await r.text()).slice(0,nr).map(x=>x.slice(0,nc));if(v.length>=2){RAW[k]=v;got[k]=1;ok++;const st=LS.get("tl2_raw",{});st[k]=v;LS.set("tl2_raw",st)}}catch(e){}}));
+ loading=false;if(ok){liveAt=Date.now();LS.set("tl2_rawAt",liveAt);rerender()}else if(force)note(navigator.onLine===false?"Sin conexión: uso los datos guardados.":"No pude leer la planilla; uso los datos guardados.")}
+$("#sync").onclick=()=>loadAll(true);
+loadAll();setInterval(()=>loadAll(),6e5);
+
+(async()=>{try{const u=await window.claude?.use?.("user");if(!u)return;const m=await u.me();const el=$("#me");if(!el)return;const nm=(m&&m.name)||"";el.setAttribute("aria-label",nm?"Conectado como "+nm:"Conectado");el.title=nm?"Conectado como "+nm:"Conectado";if(m&&m.avatarUrl){const im=document.createElement("img");im.alt="";im.src=m.avatarUrl;el.appendChild(im)}else{el.textContent=(nm||"?").slice(0,1).toUpperCase();el.style.background=(m&&m.color)||"var(--laterite)"}el.classList.add("on")}catch(e){}})();
+build();route();
+}
+</script>
+
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body>
+</html>

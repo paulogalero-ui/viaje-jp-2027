@@ -1,0 +1,18 @@
+{
+ "name": "J&P Tailandia y Camboya 2027",
+ "short_name": "J&P 2027",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f3eee4",
+ "theme_color": "#173a2b",
+ "lang": "es",
+ "icons": [
+  {
+   "src": "img/logo.jpg",
+   "sizes": "240x240",
+   "type": "image/jpeg",
+   "purpose": "any"
+  }
+ ]
+}
