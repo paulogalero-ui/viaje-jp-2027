@@ -1004,7 +1004,7 @@ document.addEventListener("submit",e=>{e.preventDefault();if(e.target.id==="addf
 
 /* ---------- live sheet (web: hoja publicada en CSV) ---------- */
 const PUB="https://docs.google.com/spreadsheets/d/e/2PACX-1vTqp0Zi341Rm1BHx9gHHgNUsfAWAyAeDGCPXWbQbBRLnaPve4zOaT7Do3pII9NkvOLXSC4fWAUVN-by/pub";
-const GID={ruta:[777002,60,9],hosp:[446230449,30,12],vuelos:[1877874792,40,21],comer:[777001,300,14],pend:[1643784150,80,6],lugares:[777020,500,10],playas:[2127686804,100,4]};
+const GID={ruta:[777002,60,9],hosp:[446230449,30,12],vuelos:[1877874792,40,21],comer:[777001,300,14],pend:[1643784150,80,6],lugares:[777020,500,10],playas:[2127686804,100,4],compras:[777030,300,6]};
 const got={};
 function note(t){const s=$("#st");if(s)s.textContent=" "+t}
 let reT=null;function rerender(){clearTimeout(reT);reT=setTimeout(()=>{build();route(true)},120)}
